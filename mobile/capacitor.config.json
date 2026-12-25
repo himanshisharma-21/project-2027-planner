@@ -1,0 +1,17 @@
+{
+  "appId": "app.project2027.offline",
+  "appName": "Project 2027",
+  "webDir": "..",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f5e3ec"
+  },
+  "ios": {
+    "backgroundColor": "#f5e3ec",
+    "contentInset": "automatic"
+  }
+}
