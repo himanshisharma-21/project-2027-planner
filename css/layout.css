@@ -1,0 +1,404 @@
+/* =========================================================
+   PROJECT 2027 — APP SHELL, SIDEBAR & BENTO GRIDS
+   ========================================================= */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* -------- Narrow Left Icon Rail -------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0 16px;
+  background: var(--surface-sidebar);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 1px solid var(--border-subtle);
+  z-index: 40;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #f8dce8 0%, #eac3d6 100%);
+  border: 1px solid rgba(212, 49, 111, 0.16);
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 10px -3px rgba(186, 86, 132, 0.25);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.brand-mark:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 6px 14px -4px rgba(212, 49, 111, 0.34);
+}
+.brand-mark-inner {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #e74e88 0%, #c62a68 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  position: relative;
+}
+.brand-mark-inner::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  background: radial-gradient(circle at 30% 30%, #fffafd 0%, rgba(255,250,253,0.45) 100%);
+}
+
+.sidebar-nav,
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+}
+.sidebar-nav {
+  flex: 1;
+}
+
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+  position: relative;
+  transition: background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.nav-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+.nav-btn:hover {
+  color: var(--accent);
+  background: var(--accent-softer);
+}
+.nav-btn.active {
+  background: linear-gradient(145deg, #e03e7c 0%, #c92867 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-pill);
+}
+.nav-btn .nav-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #fffafd;
+  line-height: 1;
+}
+.nav-btn.active .nav-badge {
+  background: #fffafd;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Hover Label Tooltip on Rail */
+.nav-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: #3c1f2e;
+  color: #fffafd;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease, transform 140ms ease;
+  box-shadow: 0 6px 16px rgba(60, 31, 46, 0.24);
+  z-index: 80;
+}
+.nav-btn:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* -------- Main Content Container -------- */
+.main-content {
+  padding: 16px 20px 22px;
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.view-enter {
+  animation: viewFadeUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes viewFadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loading-shell {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.loading-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: pulseDot 1s ease-in-out infinite alternate;
+}
+@keyframes pulseDot {
+  from { transform: scale(0.8); opacity: 0.55; }
+  to { transform: scale(1.25); opacity: 1; }
+}
+
+/* -------- Dashboard Bento Grid (Exact Video Match) -------- */
+.dash-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.dash-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(300px, 1fr);
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+.dash-body-row {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.08fr) minmax(320px, 1.18fr) minmax(250px, 0.86fr);
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+.dash-left-quad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: var(--gap);
+}
+
+/* -------- Today Split View (Exact Video Match) -------- */
+.today-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(320px, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+/* -------- Habits 2x2 Category Grid (Exact Video Match) -------- */
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+/* -------- Energy Map + Annual Results Stack -------- */
+.energy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* -------- Balance Expanded Layout -------- */
+.balance-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.05fr) minmax(0, 1.25fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.balance-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+/* -------- Goals Layout -------- */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+/* -------- View Header Strip -------- */
+.view-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.view-title {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.08;
+}
+.view-title .accent {
+  color: var(--accent);
+}
+.view-subtitle {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.view-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* -------- Mobile Bottom Tab Bar -------- */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  height: var(--mobile-nav-h);
+  padding: 6px 8px;
+  border-radius: 20px;
+  background: rgba(255, 250, 252, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px -8px rgba(120, 46, 82, 0.25);
+  z-index: 50;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.mobile-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  height: 100%;
+  border-radius: 13px;
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  position: relative;
+  transition: color var(--transition), background var(--transition);
+}
+.mobile-nav-btn svg {
+  width: 19px;
+  height: 19px;
+}
+.mobile-nav-btn.active {
+  color: var(--accent);
+  background: var(--accent-softer);
+}
+
+/* -------- Responsive Breakpoints -------- */
+@media (max-width: 1180px) {
+  .dash-body-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .dash-habits-col {
+    grid-column: 1 / -1;
+  }
+  .dash-habits-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .goals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .balance-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dash-top-row {
+    grid-template-columns: 1fr;
+  }
+  .dash-body-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .today-split {
+    grid-template-columns: 1fr;
+  }
+  .habits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: hidden;
+  }
+  .sidebar {
+    display: none;
+  }
+  .mobile-nav {
+    display: flex;
+  }
+  .main-content {
+    padding: 14px 12px calc(var(--mobile-nav-h) + 28px);
+    overflow-x: hidden;
+  }
+  .dash-top-row,
+  .dash-body-row,
+  .dash-left-quad,
+  .dash-habits-list-grid,
+  .goals-grid,
+  .today-split,
+  .habits-grid,
+  .balance-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .numbers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vision-quote {
+    font-size: 20px;
+    line-height: 1.32;
+  }
+  .view-title {
+    font-size: 25px;
+  }
+}
