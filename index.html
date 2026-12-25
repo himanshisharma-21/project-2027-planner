@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#d4316f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Project 2027" />
+  <meta name="description" content="Offline-first personal productivity dashboard, life balance wheel, energy map, daily planner, and habit tracker." />
+  <title>Project 2027 — Personal Life Planner</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Persistent Left Icon Rail (Desktop/Tablet) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <button class="brand-mark" id="brand-btn" title="Project 2027 — Dashboard" aria-label="Project 2027 Home">
+        <span class="brand-mark-inner" aria-hidden="true"></span>
+      </button>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer" id="sidebar-footer"></div>
+    </aside>
+
+    <!-- Main Content Viewport -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <div class="loading-shell">
+        <div class="loading-dot"></div>
+        <span>Loading your sanctuary…</span>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Floating Tooltip Container (for charts & heatmap) -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Modal Portal -->
+  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+
+  <!-- Toast Portal -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Offline Status Pill (only shows when helpful or clicked) -->
+  <script src="./js/bundle.js"></script>
+</body>
+</html>
