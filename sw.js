@@ -1,9 +1,9 @@
 /* =========================================================
-   PROJECT 2027 — COMPLETE OFFLINE SERVICE WORKER
-   Caches every single local asset — 0 external requests ever
+   LUMA — COMPLETE OFFLINE SERVICE WORKER (v3)
+   Caches every asset + all 5 local cartoon wallpapers
    ========================================================= */
 
-const CACHE_NAME = 'project-2027-offline-v2';
+const CACHE_NAME = 'luma-offline-v5';
 
 const APP_ASSETS = [
   './',
@@ -15,6 +15,8 @@ const APP_ASSETS = [
   './js/bundle.js',
   './js/app.js',
   './js/db.js',
+  './js/doodles.js',
+  './js/notifications.js',
   './js/seed.js',
   './js/state.js',
   './js/dates.js',
@@ -34,6 +36,11 @@ const APP_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
+  './wallpapers/blush-clouds.jpg',
+  './wallpapers/matcha-cat.jpg',
+  './wallpapers/lavender-sky.jpg',
+  './wallpapers/peach-picnic.jpg',
+  './wallpapers/midnight-kitty.jpg',
 ];
 
 self.addEventListener('install', (event) => {
@@ -56,7 +63,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Strictly handle same-origin offline shell & assets
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
@@ -72,11 +78,23 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => {
-          if (req.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
+          if (req.mode === 'navigate') return caches.match('./index.html');
           return new Response('', { status: 503, statusText: 'Offline' });
         });
+    })
+  );
+});
+
+// Handle click on native OS / phone notification banner
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || './index.html#/today';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ('focus' in client) return client.focus();
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
     })
   );
 });
