@@ -20,6 +20,10 @@ export function todayISO() {
   return toISO(new Date());
 }
 
+export function defaultStartISO() {
+  return todayISO();
+}
+
 export function addDays(iso, delta) {
   const d = fromISO(iso);
   d.setDate(d.getDate() + delta);
