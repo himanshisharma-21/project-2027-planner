@@ -4,7 +4,7 @@
    100% offline, zero external backend or cloud dependencies
    ========================================================= */
 
-const DB_NAME = 'project2027_offline_db';
+const DB_NAME = 'luma_2027_offline_db';
 const DB_VERSION = 1;
 const STORE_KV = 'kv';
 const STORE_TASKS = 'tasks';
@@ -24,7 +24,7 @@ export const ALL_STORES = [
 
 let dbPromise = null;
 let fallbackMode = false;
-const LS_PREFIX = 'p2027_fallback_';
+const LS_PREFIX = 'luma2027_fb_';
 
 function openDB() {
   if (fallbackMode) return Promise.resolve(null);
