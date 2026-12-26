@@ -5,14 +5,17 @@
    ========================================================= */
 
 import { store } from '../state.js';
+import { STARTER_HABIT_TEMPLATES } from '../seed.js';
 import { icon } from '../icons.js';
 import {
-  todayISO,
+  defaultStartISO,
   addDays,
   relativeDayLabel,
   formatShortDate,
   currentSlot,
   escapeHTML,
+  fromISO,
+  toISO,
 } from '../dates.js';
 import {
   openTaskModal,
@@ -23,7 +26,8 @@ import {
 
 export function renderTodayView(container) {
   const iso = store.selectedDate;
-  const isRealToday = iso === todayISO();
+  const startRef = defaultStartISO();
+  const isRealToday = iso === startRef;
   const activeSlot = isRealToday ? currentSlot() : null;
   const dayTasks = store.getTasksForDate(iso);
   const doneCount = dayTasks.filter(t => t.completed).length;
@@ -79,7 +83,7 @@ export function renderTodayView(container) {
     return (a.order ?? 99) - (b.order ?? 99);
   });
 
-  const habitsListHTML = orderedHabits.map(h => {
+  const habitsListHTML = orderedHabits.length ? orderedHabits.map(h => {
     const val = store.getHabitValue(h.id, iso);
     const target = h.target || 1;
     const isDone = val >= target;
@@ -119,7 +123,17 @@ export function renderTodayView(container) {
         </div>
         <button class="check-circle ${isDone ? 'checked' : ''}" data-toggle-habit="${h.id}" aria-label="Toggle ${escapeHTML(h.name)}">${icon('check')}</button>
       </div>`;
-  }).join('');
+  }).join('') : `
+    <div class="empty-state">
+      <strong>No habits yet</strong>
+      Add your own with <code>+</code> or tap a quick starter:
+      <div class="starter-chips">
+        ${STARTER_HABIT_TEMPLATES.map((tpl, i) => `
+          <button type="button" class="starter-chip" data-starter-idx="${i}">
+            ${icon(tpl.icon)} ${escapeHTML(tpl.name)}
+          </button>`).join('')}
+      </div>
+    </div>`;
 
   container.innerHTML = `
     <div class="today-split view-enter">
@@ -132,6 +146,10 @@ export function renderTodayView(container) {
               <button class="btn-icon" style="width:24px;height:24px;" id="prev-day" aria-label="Previous day">${icon('chevronLeft')}</button>
               <span>${escapeHTML(formatShortDate(iso))}</span>
               <button class="btn-icon" style="width:24px;height:24px;" id="next-day" aria-label="Next day">${icon('chevronRight')}</button>
+              <span style="opacity:.4;margin:0 2px;">|</span>
+              <button class="btn-icon" style="width:24px;height:24px;" id="prev-year-day" aria-label="Previous year">${icon('chevronLeft')}</button>
+              <span class="tabular" style="font-weight:600;color:var(--ink-secondary);">${fromISO(iso).getFullYear()}</span>
+              <button class="btn-icon" style="width:24px;height:24px;" id="next-year-day" aria-label="Next year">${icon('chevronRight')}</button>
               ${!isRealToday ? `<button class="pill-badge" id="jump-today" style="margin-left:4px;">Back to today</button>` : ''}
             </div>
           </div>
@@ -162,7 +180,22 @@ export function renderTodayView(container) {
   // Date navigation
   container.querySelector('#prev-day')?.addEventListener('click', () => store.setSelectedDate(addDays(iso, -1)));
   container.querySelector('#next-day')?.addEventListener('click', () => store.setSelectedDate(addDays(iso, 1)));
-  container.querySelector('#jump-today')?.addEventListener('click', () => store.setSelectedDate(todayISO()));
+  const shiftYear = (delta) => {
+    const d = fromISO(iso);
+    d.setFullYear(d.getFullYear() + delta);
+    store.setSelectedDate(toISO(d));
+  };
+  container.querySelector('#prev-year-day')?.addEventListener('click', () => shiftYear(-1));
+  container.querySelector('#next-year-day')?.addEventListener('click', () => shiftYear(1));
+  container.querySelector('#jump-today')?.addEventListener('click', () => store.setSelectedDate(defaultStartISO()));
+  container.querySelectorAll('[data-starter-idx]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const tpl = STARTER_HABIT_TEMPLATES[Number(btn.dataset.starterIdx)];
+      if (!tpl) return;
+      await store.addHabit(tpl);
+      showToast(`Added "${tpl.name}"`);
+    });
+  });
   container.querySelector('#open-carry-btn')?.addEventListener('click', () => openCarryOverPopup());
   container.querySelector('#add-task-top')?.addEventListener('click', () => openTaskModal(null, { date: iso, slot: activeSlot || 'morning' }));
   container.querySelector('#add-habit-top')?.addEventListener('click', () => openHabitModal());
