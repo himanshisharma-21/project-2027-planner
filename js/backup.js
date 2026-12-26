@@ -7,8 +7,8 @@ import { db, ALL_STORES } from './db.js';
 import { store } from './state.js';
 import { todayISO } from './dates.js';
 
-export const BACKUP_FORMAT = 'project-2027-backup';
-export const BACKUP_VERSION = 1;
+export const BACKUP_FORMAT = 'luma-backup';
+export const BACKUP_VERSION = 2;
 
 export async function buildBackupPayload() {
   const data = await db.exportAll();
@@ -16,7 +16,7 @@ export async function buildBackupPayload() {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
-    app: 'Project 2027 — Offline Personal Life Planner',
+    app: 'luma — 2027 Offline Planner',
     counts: {
       tasks: data.tasks.length,
       habits: data.habits.length,
@@ -34,7 +34,7 @@ export async function downloadBackupJSON() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `project-2027-backup-${todayISO()}.json`;
+  a.download = `luma-backup-${todayISO()}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
