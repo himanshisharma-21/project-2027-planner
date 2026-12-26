@@ -41,7 +41,7 @@ export function renderGoalsView(container) {
       </div>
 
       <div class="goals-grid">
-        ${store.goals.map(g => {
+        ${store.goals.length ? store.goals.map(g => {
           const area = LIFE_AREAS.find(a => a.id === g.area) || LIFE_AREAS[0];
           const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
           return `
@@ -64,7 +64,11 @@ export function renderGoalsView(container) {
                 </div>
               </div>
             </section>`;
-        }).join('')}
+        }).join('') : `
+          <div class="card empty-state" style="grid-column:1 / -1;">
+            <strong>No 2027 goals yet</strong>
+            Tap <em>+ New goal</em> above to add your first intention.
+          </div>`}
       </div>
     </div>
   `;
