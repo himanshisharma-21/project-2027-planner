@@ -1,6 +1,6 @@
 /* =========================================================
-   PROJECT 2027 — MAIN APP BOOTSTRAP & ROUTER
-   100% offline-first SPA with Service Worker registration
+   LUMA — MAIN APP BOOTSTRAP, ROUTER & THEME SHORTCUTS
+   100% offline-first · Fresh 2027 start · Light/Dark + Themes
    ========================================================= */
 
 import { store } from './state.js';
@@ -13,16 +13,17 @@ import { renderEnergyView } from './views/energy.js';
 import { renderBalanceView } from './views/balance.js';
 import { renderCalendarView } from './views/calendar.js';
 import { renderGoalsView } from './views/goals.js';
-import { openCarryOverPopup, openBackupSettingsModal, showToast } from './views/modals.js';
+import { openCarryOverPopup, openRemindersModal, openThemeModal, showToast } from './views/modals.js';
+import { bindReminderLifecycle, requestPersistentStorage } from './notifications.js';
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Dashboard', short: 'Home', icon: 'grid' },
-  { id: 'today', label: 'Today Planner', short: 'Today', icon: 'checkSquare' },
+  { id: 'dashboard', label: 'Home', short: 'Home', icon: 'grid' },
+  { id: 'today', label: 'Today', short: 'Today', icon: 'checkSquare' },
   { id: 'habits', label: 'Habits', short: 'Habits', icon: 'sparkles' },
   { id: 'balance', label: 'Life Balance', short: 'Balance', icon: 'pie' },
   { id: 'energy', label: 'Energy Map', short: 'Energy', icon: 'activity' },
   { id: 'calendar', label: 'Calendar', short: 'Calendar', icon: 'calendar' },
-  { id: 'goals', label: 'Vision & Goals', short: 'Goals', icon: 'target' },
+  { id: 'goals', label: 'Goals', short: 'Goals', icon: 'target' },
 ];
 
 const VIEW_RENDERERS = {
@@ -37,6 +38,7 @@ const VIEW_RENDERERS = {
 
 function renderNavigation() {
   const overdue = store.getOverdueTasks().length;
+  const isDark = store.settings.mode === 'dark';
   const sideNav = document.getElementById('sidebar-nav');
   const sideFoot = document.getElementById('sidebar-footer');
   const mobNav = document.getElementById('mobile-nav');
@@ -51,25 +53,24 @@ function renderNavigation() {
 
   if (sideFoot) {
     sideFoot.innerHTML = `
-      <button type="button" class="nav-btn" id="btn-nav-carry" data-tooltip="Unfinished Tasks (${overdue})" aria-label="Unfinished Tasks">
-        ${icon('inbox')}
-        ${overdue > 0 ? `<span class="nav-badge">${overdue}</span>` : ''}
+      <button type="button" class="nav-btn" id="btn-nav-mode" data-tooltip="${isDark ? 'Light Mode' : 'Dark Mode'}" aria-label="Toggle Light or Dark mode">
+        ${icon(isDark ? 'sun' : 'moon')}
       </button>
-      <button type="button" class="nav-btn" id="btn-nav-backup" data-tooltip="Backup & Data" aria-label="Backup and Restore">
-        ${icon('database')}
+      <button type="button" class="nav-btn" id="btn-nav-theme" data-tooltip="Themes & Wallpapers" aria-label="Themes and Wallpapers">
+        ${icon('palette')}
       </button>
-      <button type="button" class="nav-btn" id="btn-nav-settings" data-tooltip="Settings & Offline" aria-label="Settings">
-        ${icon('settings')}
+      <button type="button" class="nav-btn" id="btn-nav-bell" data-tooltip="Hourly Reminders" aria-label="Hourly Reminders">
+        ${icon('bell')}
       </button>`;
   }
 
   if (mobNav) {
     const mobileItems = [
-      NAV_ITEMS[0], // Home
-      NAV_ITEMS[1], // Today
-      NAV_ITEMS[2], // Habits
-      NAV_ITEMS[4], // Energy
-      { id: '__menu', label: 'More', short: 'Data', icon: 'database' },
+      NAV_ITEMS[0],
+      NAV_ITEMS[1],
+      NAV_ITEMS[2],
+      { id: '__themes', label: 'Themes', short: 'Themes', icon: 'palette' },
+      { id: '__bell', label: 'Remind', short: 'Remind', icon: 'bell' },
     ];
     mobNav.innerHTML = mobileItems.map(item => `
       <button type="button" class="mobile-nav-btn ${store.route === item.id ? 'active' : ''}" data-route="${item.id}" aria-label="${item.label}">
@@ -81,17 +82,16 @@ function renderNavigation() {
   document.querySelectorAll('[data-route]').forEach(btn => {
     btn.addEventListener('click', () => {
       const r = btn.dataset.route;
-      if (r === '__menu') {
-        openBackupSettingsModal('backup');
-        return;
-      }
+      if (r === '__themes') { openThemeModal(); return; }
+      if (r === '__bell') { openRemindersModal(); return; }
       store.setRoute(r);
       window.location.hash = `#/${r}`;
     });
   });
-  document.getElementById('btn-nav-carry')?.addEventListener('click', () => openCarryOverPopup());
-  document.getElementById('btn-nav-backup')?.addEventListener('click', () => openBackupSettingsModal('backup'));
-  document.getElementById('btn-nav-settings')?.addEventListener('click', () => openBackupSettingsModal('settings'));
+
+  document.getElementById('btn-nav-mode')?.addEventListener('click', () => store.toggleMode());
+  document.getElementById('btn-nav-theme')?.addEventListener('click', () => openThemeModal());
+  document.getElementById('btn-nav-bell')?.addEventListener('click', () => openRemindersModal());
 }
 
 function renderApp() {
@@ -106,22 +106,18 @@ function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      /* Service worker registration skipped on unsupported context */
-    });
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
 
 async function boot() {
   bindChartTooltips();
 
-  // Brand icon returns home
   document.getElementById('brand-btn')?.addEventListener('click', () => {
     store.setRoute('dashboard');
     window.location.hash = '#/dashboard';
   });
 
-  // Restore hash route
   const initialHash = location.hash.replace(/^#\/?/, '').trim();
   if (initialHash && VIEW_RENDERERS[initialHash]) {
     store.route = initialHash;
@@ -133,7 +129,6 @@ async function boot() {
     }
   });
 
-  // Keyboard shortcuts (1-7 switch views cleanly)
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea, select')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -143,28 +138,36 @@ async function boot() {
     }
   });
 
-  // Online/offline live toast
-  window.addEventListener('offline', () => showToast('You are offline — everything continues locally'));
+  window.addEventListener('offline', () => showToast('Offline — saved locally on this device'));
   window.addEventListener('online', () => renderNavigation());
 
   store.subscribe(() => renderApp());
   try {
     await store.init();
   } catch (err) {
-    console.error('Project 2027 init error:', err);
+    console.error('luma init error:', err);
     const main = document.getElementById('main-content');
     if (main) {
-      main.innerHTML = `<div class="card" style="max-width:520px;margin:60px auto;text-align:center;">
-        <h2 class="modal-title" style="margin-bottom:8px;">Could not load local database</h2>
+      main.innerHTML = `<div class="card" style="max-width:480px;margin:60px auto;text-align:center;">
+        <h2 class="modal-title" style="margin-bottom:8px;">Could not load local storage</h2>
         <p class="card-caption">${String(err && err.message ? err.message : err)}</p>
       </div>`;
     }
     return;
   }
   registerServiceWorker();
+  requestPersistentStorage();
+  bindReminderLifecycle();
 
-  // Optional auto-open unfinished tasks carry-over popup if enabled in Settings
-  if (location.hash === '#/carry' || (store.settings.autoOpenCarryOver && store.getOverdueTasks().length > 0)) {
+  if (initialHash === 'themes') {
+    setTimeout(() => openThemeModal(), 160);
+  } else if (initialHash === 'reminders') {
+    setTimeout(() => openRemindersModal(), 160);
+  } else if (initialHash === 'dark') {
+    await store.toggleMode();
+  } else if (initialHash === 'matcha') {
+    await store.selectTheme('matcha');
+  } else if (initialHash === 'carry' || (store.settings.autoOpenCarryOver && store.getOverdueTasks().length > 0)) {
     setTimeout(() => openCarryOverPopup(), 180);
   }
 }
