@@ -1,13 +1,15 @@
 {
+  "id": "./",
   "name": "luma",
   "short_name": "luma",
-  "description": "Minimal offline-first 2027 planner with themes, cartoon wallpapers, life balance, energy map, and habit tracker.",
-  "start_url": "./index.html",
+  "description": "Minimal offline-first planner with themes, cartoon wallpapers, life balance, energy map, and habit tracker.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f6e3ec",
   "theme_color": "#d4316f",
+  "prefer_related_applications": false,
   "categories": ["productivity", "lifestyle", "health"],
   "icons": [
     {
