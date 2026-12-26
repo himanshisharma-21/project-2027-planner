@@ -4,11 +4,19 @@
    reference frames 00:09, 00:10, 00:11
    ========================================================= */
 
-import { store, LIFE_AREAS, HABIT_CATEGORIES } from '../state.js';
+import { store, LIFE_AREAS, HABIT_CATEGORIES, THEMES } from '../state.js';
 import { icon } from '../icons.js';
-import { todayISO, addDays, relativeDayLabel, escapeHTML, formatLongDate } from '../dates.js';
+import { defaultStartISO, addDays, relativeDayLabel, escapeHTML, formatLongDate } from '../dates.js';
 import { downloadBackupJSON, validateBackupJSON, restoreFromValidatedBackup } from '../backup.js';
 import { db } from '../db.js';
+import {
+  getNotifConfig,
+  saveNotifConfig,
+  notificationsSupported,
+  requestNotificationPermission,
+  showNativeNotification,
+  downloadHourlyCalendarICS,
+} from '../notifications.js';
 
 const modalRoot = () => document.getElementById('modal-root');
 const toastRoot = () => document.getElementById('toast-root');
@@ -70,7 +78,7 @@ export function showToast(message, actionLabel = null, onAction = null) {
    1. EXACT UNFINISHED TASKS CARRY-OVER POPUP (Frames 00:09–00:11)
    --------------------------------------------------------- */
 export function openCarryOverPopup() {
-  const t = todayISO();
+  const t = defaultStartISO();
   let datePickerTaskId = null;
 
   function render() {
@@ -180,7 +188,7 @@ export function openTaskModal(existing = null, defaults = null) {
   const isEdit = Boolean(existing && existing.id);
   const d = isEdit ? existing : {
     title: '',
-    date: defaults?.date || store.selectedDate || todayISO(),
+    date: defaults?.date || store.selectedDate || defaultStartISO(),
     slot: defaults?.slot || 'morning',
     timeLabel: '',
     category: 'LIFE',
@@ -743,9 +751,9 @@ export function openBackupSettingsModal(tab = 'backup') {
 
           <div class="divider"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
-            <span class="card-caption">Reset workspace records</span>
+            <span class="card-caption">Reset workspace</span>
             <div style="display:flex;gap:8px;">
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-restore-demo">${icon('refresh')} Restore Demo Data</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-restore-demo">${icon('refresh')} Load Sample Preview</button>
               <button type="button" class="btn btn-danger btn-sm" id="btn-clear-all">${icon('trash')} Clear All Data</button>
             </div>
           </div>
@@ -764,11 +772,8 @@ export function openBackupSettingsModal(tab = 'backup') {
             </div>
           </div>
           <div class="field">
-            <label for="st-tint">Blush palette softness</label>
-            <select id="st-tint" class="select">
-              <option value="blush" ${store.settings.tint === 'blush' ? 'selected' : ''}>Petal Blush (Reference exact)</option>
-              <option value="pearl" ${store.settings.tint === 'pearl' ? 'selected' : ''}>Rose Pearl</option>
-            </select>
+            <label for="st-tint">Theme shortcut</label>
+            <button type="button" class="btn btn-soft btn-sm" id="st-open-themes">${icon('palette')} Open Themes &amp; Wallpapers</button>
           </div>
           <label style="display:flex;align-items:center;gap:9px;font-size:12.5px;margin-top:8px;cursor:pointer;">
             <input type="checkbox" id="st-carry" ${store.settings.autoOpenCarryOver ? 'checked' : ''} />
@@ -855,17 +860,222 @@ export function openBackupSettingsModal(tab = 'backup') {
         showToast('All local data cleared');
       });
     } else if (tab === 'settings') {
+      backdrop.querySelector('#st-open-themes')?.addEventListener('click', () => openThemeModal());
       backdrop.querySelector('#btn-save-settings').addEventListener('click', async () => {
         await store.updateSettings({
           year: Number(backdrop.querySelector('#st-year').value) || 2027,
           weekStartsOn: Number(backdrop.querySelector('#st-week').value),
-          tint: backdrop.querySelector('#st-tint').value,
           autoOpenCarryOver: backdrop.querySelector('#st-carry').checked,
         });
         closeModal();
         showToast('Preferences saved');
       });
     }
+  }
+
+  render();
+}
+
+/* ---------------------------------------------------------
+   9. THEMES & CARTOON WALLPAPERS PICKER MODAL
+   --------------------------------------------------------- */
+export function openThemeModal() {
+  function render() {
+    const mode = store.settings.mode || 'light';
+    const activeTheme = store.settings.theme || 'blush';
+    const opacity = Number(store.settings.wallpaperOpacity ?? 72);
+
+    const tiles = THEMES.map(t => {
+      const bgStyle = t.wallpaper
+        ? `background-image:url('./wallpapers/${t.wallpaper}')`
+        : `background:linear-gradient(135deg, ${mode === 'dark' ? '#252131, #191622' : '#f7f5f9, #e6e2ec'})`;
+      return `
+        <button type="button" class="theme-tile ${activeTheme === t.id ? 'active' : ''}" data-pick-theme="${t.id}">
+          <div class="theme-thumb" style="${bgStyle}">
+            <span class="theme-swatch-dot" style="background:${t.swatch}"></span>
+          </div>
+          <div class="theme-tile-meta">
+            <div class="theme-tile-name">${escapeHTML(t.name)}</div>
+            <div class="theme-tile-desc">${escapeHTML(t.desc)}</div>
+          </div>
+        </button>`;
+    }).join('');
+
+    const backdrop = openModalShell(`
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h2 class="modal-title">Themes &amp; Wallpapers</h2>
+        </div>
+        <button class="btn-icon" data-close-modal aria-label="Close">${icon('x')}</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <span class="micro-label">APPEARANCE</span>
+          <div class="segmented" role="tablist" aria-label="Light or Dark mode">
+            <button type="button" class="seg-btn ${mode === 'light' ? 'active' : ''}" data-pick-mode="light">${icon('sun')} Light</button>
+            <button type="button" class="seg-btn ${mode === 'dark' ? 'active' : ''}" data-pick-mode="dark">${icon('moon')} Dark</button>
+          </div>
+        </div>
+
+        <div class="micro-label" style="margin-bottom:10px;">CARTOON WALLPAPER THEMES (OFFLINE)</div>
+        <div class="theme-grid">${tiles}</div>
+
+        <div style="margin-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="micro-label">WALLPAPER SOFTNESS</span>
+            <span class="card-caption tabular">${opacity}%</span>
+          </div>
+          <input type="range" id="wp-opacity" min="0" max="100" value="${opacity}" style="width:100%;accent-color:var(--accent);" />
+        </div>
+      </div>
+      <div class="modal-foot end">
+        <button type="button" class="btn btn-primary" data-close-modal>Done</button>
+      </div>
+    `, { wide: true });
+
+    backdrop.querySelectorAll('[data-pick-mode]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await store.updateSettings({ mode: btn.dataset.pickMode });
+        render();
+      });
+    });
+
+    backdrop.querySelectorAll('[data-pick-theme]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await store.selectTheme(btn.dataset.pickTheme);
+        render();
+      });
+    });
+
+    const slider = backdrop.querySelector('#wp-opacity');
+    slider?.addEventListener('input', () => {
+      const val = Number(slider.value);
+      document.documentElement.style.setProperty('--wallpaper-opacity', String(val / 100));
+    });
+    slider?.addEventListener('change', async () => {
+      await store.updateSettings({ wallpaperOpacity: Number(slider.value) });
+      render();
+    });
+  }
+
+  render();
+}
+
+/* ---------------------------------------------------------
+   10. HOURLY OS / PHONE REMINDERS MODAL
+   --------------------------------------------------------- */
+export function openRemindersModal() {
+  function render() {
+    const cfg = getNotifConfig();
+    const supported = notificationsSupported();
+    const perm = supported ? Notification.permission : 'unsupported';
+
+    const backdrop = openModalShell(`
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h2 class="modal-title">Hourly Reminders</h2>
+          <span class="pill-badge ${cfg.enabled && perm === 'granted' ? 'solid' : 'muted'}">
+            ${cfg.enabled && perm === 'granted' ? 'Active' : perm === 'denied' ? 'Blocked' : 'Off'}
+          </span>
+        </div>
+        <button class="btn-icon" data-close-modal aria-label="Close">${icon('x')}</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-banner" style="margin-bottom:14px;">
+          <strong>Outside-the-app notifications:</strong> Shows real system banners on your laptop or phone.
+          <br/>
+          <span class="card-caption">Honest limit: Because luma is 100% offline with zero server, live background notifications run whenever your browser/PWA is open or waking. For <strong>guaranteed every-hour alarms on iPhone/Android even when closed</strong>, use the 1-click Calendar Alarms button below!</span>
+        </div>
+
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface-soft);border:1px solid var(--border-subtle);border-radius:12px;margin-bottom:14px;cursor:pointer;">
+          <div>
+            <strong style="font-size:13.5px;display:block;">Enable automatic reminders</strong>
+            <span class="card-caption">Sends a gentle OS banner every ${cfg.intervalMinutes} min</span>
+          </div>
+          <input type="checkbox" id="rem-enabled" ${cfg.enabled ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--accent);" />
+        </label>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rem-interval">Repeat every</label>
+            <select id="rem-interval" class="select">
+              <option value="30" ${Number(cfg.intervalMinutes) === 30 ? 'selected' : ''}>30 minutes</option>
+              <option value="60" ${Number(cfg.intervalMinutes) === 60 ? 'selected' : ''}>1 hour</option>
+              <option value="120" ${Number(cfg.intervalMinutes) === 120 ? 'selected' : ''}>2 hours</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Active hours</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input id="rem-start" class="input" type="number" min="0" max="23" value="${cfg.quietEnd}" title="Start hour (0-23)" />
+              <span class="card-caption">to</span>
+              <input id="rem-end" class="input" type="number" min="0" max="23" value="${cfg.quietStart}" title="End hour (0-23)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rem-msg">Notification message</label>
+          <input id="rem-msg" class="input" type="text" value="${escapeHTML(cfg.message)}" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="btn btn-soft btn-sm" id="rem-test">${icon('bell')} Send Test Notification</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="rem-ics">${icon('calendar')} Phone Alarms (.ics)</button>
+        </div>
+
+        ${perm === 'denied' ? `<p class="card-caption" style="color:var(--danger-ink);margin-top:10px;">Notifications are blocked in your browser settings. Allow notifications for this site to receive banners.</p>` : ''}
+        <div class="divider"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span class="card-caption">All progress saves automatically on this device.</span>
+          <button type="button" class="add-inline-btn" id="rem-open-backup">Backup / Export JSON</button>
+        </div>
+      </div>
+      <div class="modal-foot end">
+        <button type="button" class="btn btn-secondary" data-close-modal>Close</button>
+        <button type="button" class="btn btn-primary" id="rem-save">Save reminders</button>
+      </div>
+    `);
+
+    backdrop.querySelector('#rem-test')?.addEventListener('click', async () => {
+      const p = await requestNotificationPermission();
+      if (p !== 'granted') {
+        showToast('Please allow browser notifications first');
+        render();
+        return;
+      }
+      const ok = await showNativeNotification('luma 🧿', backdrop.querySelector('#rem-msg').value || 'Hourly check-in works!');
+      showToast(ok ? 'Test notification sent!' : 'Notification unavailable in this context');
+      render();
+    });
+
+    backdrop.querySelector('#rem-ics')?.addEventListener('click', () => {
+      downloadHourlyCalendarICS();
+      showToast('Downloaded hourly phone alarms (.ics)');
+    });
+
+    backdrop.querySelector('#rem-open-backup')?.addEventListener('click', () => {
+      openBackupSettingsModal('backup');
+    });
+
+    backdrop.querySelector('#rem-save')?.addEventListener('click', async () => {
+      const wantOn = backdrop.querySelector('#rem-enabled').checked;
+      if (wantOn) {
+        const p = await requestNotificationPermission();
+        if (p !== 'granted') {
+          showToast('Permission needed for outside-app alerts');
+        }
+      }
+      await saveNotifConfig({
+        enabled: wantOn,
+        intervalMinutes: Number(backdrop.querySelector('#rem-interval').value) || 60,
+        quietEnd: Math.max(0, Math.min(23, Number(backdrop.querySelector('#rem-start').value) || 8)),
+        quietStart: Math.max(0, Math.min(23, Number(backdrop.querySelector('#rem-end').value) || 22)),
+        message: backdrop.querySelector('#rem-msg').value.trim() || 'Check in with luma ✨',
+      });
+      closeModal();
+      showToast(wantOn ? 'Hourly reminders enabled 🔔' : 'Reminders paused');
+    });
   }
 
   render();
