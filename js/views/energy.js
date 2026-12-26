@@ -5,7 +5,7 @@
 
 import { store } from '../state.js';
 import { icon } from '../icons.js';
-import { getYearDays, fromISO, MONTHS_SHORT, todayISO, escapeHTML } from '../dates.js';
+import { getYearDays, fromISO, MONTHS_SHORT, defaultStartISO, escapeHTML } from '../dates.js';
 import { renderAnnualWaveChart } from '../charts.js';
 import { openEnergyModal } from './modals.js';
 
@@ -115,7 +115,7 @@ export function renderEnergyView(container) {
     store.energyYear += 1;
     store.emit('energyYear');
   });
-  container.querySelector('#em-log-today')?.addEventListener('click', () => openEnergyModal(todayISO()));
+  container.querySelector('#em-log-today')?.addEventListener('click', () => openEnergyModal(defaultStartISO()));
   container.querySelectorAll('[data-energy-date]').forEach(cell => {
     cell.addEventListener('click', () => openEnergyModal(cell.dataset.energyDate));
   });
