@@ -29,6 +29,10 @@ function todayISO() {
   return toISO(new Date());
 }
 
+function defaultStartISO() {
+  return todayISO();
+}
+
 function addDays(iso, delta) {
   const d = fromISO(iso);
   d.setDate(d.getDate() + delta);
@@ -175,11 +179,199 @@ const PATHS = {
   refresh: '<path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/>',
   repeat: '<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  palette: '<circle cx="13.5" cy="6.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".8" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+  bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
 };
+
+function evilEyeSVG(size = 24) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="29" fill="#1b4fc2"/>
+    <circle cx="32" cy="32" r="20" fill="#fbfdff"/>
+    <circle cx="32" cy="32" r="12.4" fill="#42b8f0"/>
+    <circle cx="32" cy="32" r="6.6" fill="#0f142d"/>
+    <circle cx="28" cy="27.5" r="2.7" fill="#ffffff"/>
+    <circle cx="43" cy="20" r="3.6" fill="#ffffff" opacity="0.34"/>
+  </svg>`;
+}
 
 function icon(name, cls = '') {
   const body = PATHS[name] || PATHS.sparkles;
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${body}</svg>`;
+}
+
+
+/* ===== js/doodles.js ===== */
+/* =========================================================
+   LUMA — HAND-DRAWN THEME DOODLES & STICKER ACCENTS
+   100% inline vector SVGs · Zero external files · Offline
+   ========================================================= */
+
+const DOODLE_SETS = {
+  blush: {
+    cornerTL: `
+      <svg viewBox="0 0 120 80" fill="none" class="doodle-svg">
+        <path d="M22 46c-8 0-14-6-14-13 0-6 4-11 10-12 2-7 8-12 16-12 8 0 14 5 16 12 6 1 10 6 10 12 0 7-6 13-14 13H22z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M28 32c1 1.5 3 1.5 4 0M38 32c1 1.5 3 1.5 4 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M78 16l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2z" fill="currentColor" fill-opacity=".35"/>
+        <path d="M96 34c-2-3.2-6-2.5-6 1.2 0 3.2 6 6.8 6 6.8s6-3.6 6-6.8c0-3.7-4-4.4-6-1.2z" fill="currentColor" fill-opacity=".28"/>
+        <circle cx="64" cy="40" r="2.2" fill="currentColor" fill-opacity=".32"/>
+      </svg>`,
+    cornerBR: `
+      <svg viewBox="0 0 130 90" fill="none" class="doodle-svg">
+        <path d="M84 18a20 20 0 1 0 18 28 15 15 0 1 1-18-28z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M76 34c1 1.4 2.5 1.4 3.5 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M36 68c-8 0-14-5-14-12 0-5 4-10 9-11 2-7 8-11 15-11 7 0 13 4 15 11 5 1 9 6 9 11 0 7-6 12-14 12H36z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M52 24l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" fill="currentColor" fill-opacity=".36"/>
+        <circle cx="110" cy="64" r="2.6" fill="currentColor" fill-opacity=".28"/>
+      </svg>`,
+    cardAccent: `
+      <svg viewBox="0 0 64 40" fill="none" class="doodle-mini">
+        <path d="M18 30c-5 0-9-3.6-9-8s4-8 8.5-8c1.6-4.5 5.6-7.5 10.5-7.5 5.2 0 9.4 3.6 10.6 8.3 4.2.5 7.4 3.8 7.4 7.7 0 4.2-3.7 7.5-8.4 7.5H18z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M52 7l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" fill="currentColor" fill-opacity=".5"/>
+        <path d="M47 20c-1.4-2.2-4-1.8-4 .8 0 2.1 4 4.5 4 4.5s4-2.4 4-4.5c0-2.6-2.6-3-4-.8z" fill="currentColor" fill-opacity=".38"/>
+      </svg>`,
+  },
+  matcha: {
+    cornerTL: `
+      <svg viewBox="0 0 120 80" fill="none" class="doodle-svg">
+        <path d="M18 58c8-18 22-30 42-34-4 18-16 32-34 38" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M22 56c10-12 20-20 34-26" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="80" cy="24" r="3.4" fill="currentColor" fill-opacity=".28"/>
+        <circle cx="92" cy="18" r="3.4" fill="currentColor" fill-opacity=".28"/>
+        <circle cx="98" cy="30" r="3.4" fill="currentColor" fill-opacity=".28"/>
+        <ellipse cx="87" cy="32" rx="6.5" ry="5" fill="currentColor" fill-opacity=".22"/>
+      </svg>`,
+    cornerBR: `
+      <svg viewBox="0 0 130 90" fill="none" class="doodle-svg">
+        <path d="M42 66c0-16 14-26 30-26s30 10 30 26H42z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M48 44l-4-13 13 6M96 44l4-13-13 6" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M60 55c1.5 1.8 3.5 1.8 5 0M78 55c1.5 1.8 3.5 1.8 5 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M20 30h18v12a9 9 0 0 1-18 0V30z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M38 33h3a4 4 0 0 1 0 8h-3M25 24c0-3 2-3 2-6M32 24c0-3 2-3 2-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>`,
+    cardAccent: `
+      <svg viewBox="0 0 64 40" fill="none" class="doodle-mini">
+        <circle cx="22" cy="14" r="2.6" fill="currentColor" fill-opacity=".42"/>
+        <circle cx="30" cy="10" r="2.6" fill="currentColor" fill-opacity=".42"/>
+        <circle cx="38" cy="14" r="2.6" fill="currentColor" fill-opacity=".42"/>
+        <ellipse cx="30" cy="24" rx="7" ry="5.5" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M48 26c4-9 10-14 13-16-2 9-6 15-13 16z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.2"/>
+      </svg>`,
+  },
+  lavender: {
+    cornerTL: `
+      <svg viewBox="0 0 120 80" fill="none" class="doodle-svg">
+        <line x1="28" y1="0" x2="28" y2="28" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <path d="M28 24l3 7.5 8 .8-6.2 5.4 1.9 7.8-6.7-4.2-6.7 4.2 1.9-7.8-6.2-5.4 8-.8z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <line x1="72" y1="0" x2="72" y2="18" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 3"/>
+        <path d="M72 16l2 5 5.4.5-4 3.6 1.2 5.2-4.6-2.8-4.6 2.8 1.2-5.2-4-3.6 5.4-.5z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="96" cy="26" r="2.2" fill="currentColor" fill-opacity=".4"/>
+      </svg>`,
+    cornerBR: `
+      <svg viewBox="0 0 130 90" fill="none" class="doodle-svg">
+        <path d="M44 68c-9 0-16-6-16-14 0-6 4-11 10-12 3-8 10-13 18-13 9 0 16 5 18 13 6 1 10 6 10 12 0 8-7 14-16 14H44z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M50 52c1.2 1.6 3.2 1.6 4.4 0M62 52c1.2 1.6 3.2 1.6 4.4 0M56 57c1.4 1 3.4 1 4.8 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M98 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" fill-opacity=".38"/>
+        <circle cx="24" cy="30" r="2.2" fill="currentColor" fill-opacity=".35"/>
+      </svg>`,
+    cardAccent: `
+      <svg viewBox="0 0 64 40" fill="none" class="doodle-mini">
+        <path d="M22 8l2.2 5.4 5.8.6-4.4 3.8 1.4 5.6-5-3-5 3 1.4-5.6-4.4-3.8 5.8-.6z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M46 28c-4 0-7-2.8-7-6.2s3-6 6.6-6c1.2-3.4 4.2-5.6 7.8-5.6 4 0 7.2 2.8 8 6.4 3.2.4 5.6 2.9 5.6 5.8 0 3.2-2.8 5.6-6.2 5.6H46z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.2"/>
+      </svg>`,
+  },
+  peach: {
+    cornerTL: `
+      <svg viewBox="0 0 120 80" fill="none" class="doodle-svg">
+        <path d="M32 24c-10 0-16 8-13 18 3 10 10 18 15 18s12-8 15-18c3-10-3-18-17-18z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M26 24c2-6 6-8 8-8 2 0 6 2 8 8M22 25c3-2 7-2 10 0 3-2 7-2 10 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="29" cy="36" r="1.2" fill="currentColor"/><circle cx="38" cy="36" r="1.2" fill="currentColor"/><circle cx="33.5" cy="45" r="1.2" fill="currentColor"/>
+        <g transform="translate(76,28)">
+          <circle cx="0" cy="-8" r="4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="8" cy="0" r="4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="0" cy="8" r="4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="-8" cy="0" r="4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="0" cy="0" r="3.6" fill="currentColor" fill-opacity=".4"/>
+        </g>
+      </svg>`,
+    cornerBR: `
+      <svg viewBox="0 0 130 90" fill="none" class="doodle-svg">
+        <g transform="translate(88,52)">
+          <circle cx="0" cy="-11" r="6" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="11" cy="-2" r="6" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="6" cy="10" r="6" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="-6" cy="10" r="6" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="-11" cy="-2" r="6" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="0" cy="1" r="5" fill="currentColor" fill-opacity=".38"/>
+        </g>
+        <path d="M36 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" fill-opacity=".35"/>
+      </svg>`,
+    cardAccent: `
+      <svg viewBox="0 0 64 40" fill="none" class="doodle-mini">
+        <path d="M22 14c-6 0-10 5-8 11 2 6 6 10 9 10s7-4 9-10c2-6-2-11-10-11z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M18 14c2-4 5-5 7-3M24 14c1-4 4-5 6-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="20" cy="21" r="1" fill="currentColor"/><circle cx="26" cy="21" r="1" fill="currentColor"/><circle cx="23" cy="27" r="1" fill="currentColor"/>
+        <g transform="translate(48,22)">
+          <circle cx="0" cy="-6" r="3" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="6" cy="0" r="3" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="0" cy="6" r="3" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="-6" cy="0" r="3" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="0" cy="0" r="2.8" fill="currentColor" fill-opacity=".46"/>
+        </g>
+      </svg>`,
+  },
+  midnight: {
+    cornerTL: `
+      <svg viewBox="0 0 120 80" fill="none" class="doodle-svg">
+        <path d="M36 14a18 18 0 1 0 16 25 13 13 0 1 1-16-25z" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M74 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" fill-opacity=".5"/>
+        <circle cx="96" cy="36" r="2.2" fill="currentColor" fill-opacity=".46"/>
+        <circle cx="60" cy="48" r="1.6" fill="currentColor" fill-opacity=".4"/>
+      </svg>`,
+    cornerBR: `
+      <svg viewBox="0 0 130 90" fill="none" class="doodle-svg">
+        <path d="M40 66c0-15 13-24 28-24s28 9 28 24H40z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M46 46l-4-12 12 6M90 46l4-12-12 6" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M57 56c1.5 1.5 3.5 1.5 5 0M74 56c1.5 1.5 3.5 1.5 5 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M104 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" fill-opacity=".52"/>
+        <circle cx="24" cy="32" r="2" fill="currentColor" fill-opacity=".42"/>
+      </svg>`,
+    cardAccent: `
+      <svg viewBox="0 0 64 40" fill="none" class="doodle-mini">
+        <path d="M22 9a10 10 0 1 0 10 13 8 8 0 1 1-10-13z" fill="currentColor" fill-opacity=".34" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M44 10l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="currentColor" fill-opacity=".6"/>
+        <circle cx="54" cy="26" r="1.8" fill="currentColor" fill-opacity=".5"/>
+      </svg>`,
+  },
+  minimal: {
+    cornerTL: '',
+    cornerBR: '',
+    cardAccent: '',
+  },
+};
+
+function getDoodleSet(themeId) {
+  return DOODLE_SETS[themeId] || DOODLE_SETS.blush;
+}
+
+function renderThemeDoodleLayer(themeId) {
+  const layer = document.getElementById('doodle-layer');
+  if (!layer) return;
+  const set = getDoodleSet(themeId);
+  if (!set.cornerTL && !set.cornerBR) {
+    layer.innerHTML = '';
+    return;
+  }
+  layer.innerHTML = `
+    <div class="doodle-corner doodle-tl">${set.cornerTL}</div>
+    <div class="doodle-corner doodle-br">${set.cornerBR}</div>
+  `;
+}
+
+function cardDoodleHTML(themeId) {
+  const set = getDoodleSet(themeId);
+  return set.cardAccent ? `<span class="card-doodle" aria-hidden="true">${set.cardAccent}</span>` : '';
 }
 
 
@@ -190,7 +382,7 @@ function icon(name, cls = '') {
    100% offline, zero external backend or cloud dependencies
    ========================================================= */
 
-const DB_NAME = 'project2027_offline_db';
+const DB_NAME = 'luma_2027_offline_db';
 const DB_VERSION = 1;
 const STORE_KV = 'kv';
 const STORE_TASKS = 'tasks';
@@ -210,7 +402,7 @@ const ALL_STORES = [
 
 let dbPromise = null;
 let fallbackMode = false;
-const LS_PREFIX = 'p2027_fallback_';
+const LS_PREFIX = 'luma2027_fb_';
 
 function openDB() {
   if (fallbackMode) return Promise.resolve(null);
@@ -388,218 +580,155 @@ const db = {
 
 /* ===== js/seed.js ===== */
 /* =========================================================
-   PROJECT 2027 — INITIAL SEED DATASET
-   Mirrors every visible item from the reference video so the
-   app launches visually faithful AND immediately live-editable.
-   All charts & stats are calculated dynamically from these records.
+   LUMA — FRESH 2027 BLANK START (Default for all new users)
+   Optional sample preview available ONLY inside Settings
    ========================================================= */
 
-// Deterministic pseudo-random helper so initial heatmap looks harmonious & natural
+const STARTER_HABIT_TEMPLATES = [
+  { name: 'Water', category: 'Health', area: 'health', target: 8, unit: 'glasses', icon: 'droplet' },
+  { name: 'Gym', category: 'Health', area: 'health', target: 1, unit: 'session', icon: 'dumbbell' },
+  { name: 'Stretch', category: 'Health', area: 'health', target: 1, unit: 'session', icon: 'sparkles' },
+  { name: 'Read 10 pages', category: 'Mind', area: 'mind', target: 1, unit: 'done', icon: 'book' },
+  { name: 'English', category: 'Mind', area: 'mind', target: 1, unit: 'practice', icon: 'message' },
+  { name: 'Film a reel', category: 'Mind', area: 'life', target: 1, unit: 'reel', icon: 'video' },
+];
+
+function createBlankData() {
+  const curYear = new Date().getFullYear();
+  return {
+    kv: [
+      {
+        key: 'vision',
+        value: {
+          label: `LUMA · ${curYear}`,
+          subtitle: 'Click to edit your vision',
+          prefix: 'My energy is precious, and ',
+          highlight: 'I choose where it goes.',
+          suffix: '',
+        },
+      },
+      {
+        key: 'settings',
+        value: {
+          year: curYear,
+          weekStartsOn: 1,
+          theme: 'blush',
+          mode: 'light',
+          wallpaper: 'blush-clouds',
+          wallpaperOpacity: 96,
+          autoOpenCarryOver: false,
+          showCompletedTasks: true,
+        },
+      },
+      {
+        key: 'metrics',
+        value: {
+          savedAmount: 0,
+          savedGoal: 0,
+          booksRead: 0,
+          booksGoal: 0,
+          projectsCount: 0,
+          focusHours: 0,
+        },
+      },
+      { key: 'schemaVersion', value: 3 },
+    ],
+    tasks: [],
+    habits: [],
+    habitLogs: [],
+    energyLogs: [],
+    goals: [],
+  };
+}
+
 function seeded(n) {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
   return x - Math.floor(x);
 }
 
-function createSeedData() {
-  const today = todayISO();
-  const activeYear = new Date().getFullYear();
-  const weekDates = getWeekDates(today, 1);
-
-  const vision = {
-    label: 'PROJECT 2027 · VISION',
-    subtitle: 'Your one-year promise, always in sight',
-    prefix: 'My energy is precious, and ',
-    highlight: 'I choose where it goes.',
-    suffix: '',
-  };
-
-  const settings = {
-    year: 2027,
-    weekStartsOn: 1, // Monday
-    tint: 'blush',
-    autoOpenCarryOver: false,
-    showCompletedTasks: true,
-    dailyEnergyTarget: 75,
-  };
-
-  // Extra editable annual counters shown in "2027 IN NUMBERS" alongside live computed stats
-  const metrics = {
-    savedAmount: 5500,
-    savedGoal: 12000,
-    booksRead: 19,
-    booksGoal: 24,
-    projectsCount: 5,
-    focusHours: 243,
-  };
+// Optional preview dataset — ONLY loaded if the user explicitly clicks "Load sample preview"
+function createDemoData() {
+  const start = defaultStartISO();
+  const weekDates = getWeekDates(start, 1);
 
   const habits = [
-    // Health
-    { id: 'hab_water', name: 'Water', category: 'Health', area: 'health', target: 8, unit: 'glasses', icon: 'droplet', order: 1, createdAt: addDays(today, -196) },
-    { id: 'hab_gym', name: 'Gym', category: 'Health', area: 'health', target: 1, unit: 'session', icon: 'dumbbell', order: 2, createdAt: addDays(today, -196) },
-    { id: 'hab_stretch', name: 'Stretch', category: 'Health', area: 'health', target: 1, unit: 'session', icon: 'sparkles', order: 3, createdAt: addDays(today, -196) },
-    // Mind
-    { id: 'hab_read', name: 'Read 10 pages', category: 'Mind', area: 'mind', target: 1, unit: 'done', icon: 'book', order: 4, createdAt: addDays(today, -180) },
-    { id: 'hab_english', name: 'English', category: 'Mind', area: 'mind', target: 1, unit: 'practice', icon: 'message', order: 5, createdAt: addDays(today, -180) },
-    { id: 'hab_reel', name: 'Film a reel', category: 'Mind', area: 'life', target: 1, unit: 'reel', icon: 'video', order: 6, createdAt: addDays(today, -160) },
-    // Money
-    { id: 'hab_spend', name: 'Track daily spending', category: 'Money', area: 'money', target: 1, unit: 'logged', icon: 'wallet', order: 7, createdAt: addDays(today, -150) },
-    { id: 'hab_nospend', name: 'No-spend day', category: 'Money', area: 'money', target: 1, unit: 'day', icon: 'piggy', order: 8, createdAt: addDays(today, -150) },
-    // Vitamins & supplements
-    { id: 'hab_vitd', name: 'Vitamin D', category: 'Vitamins & supplements', area: 'health', target: 1, unit: 'dose', icon: 'sun', order: 9, createdAt: addDays(today, -196) },
-    { id: 'hab_omega', name: 'Omega 3', category: 'Vitamins & supplements', area: 'health', target: 1, unit: 'dose', icon: 'pill', order: 10, createdAt: addDays(today, -196) },
-    { id: 'hab_mag', name: 'Magnesium', category: 'Vitamins & supplements', area: 'health', target: 1, unit: 'dose', icon: 'moon', order: 11, createdAt: addDays(today, -196) },
+    { id: 'hab_water', name: 'Water', category: 'Health', area: 'health', target: 8, unit: 'glasses', icon: 'droplet', order: 1, createdAt: '2027-01-01' },
+    { id: 'hab_gym', name: 'Gym', category: 'Health', area: 'health', target: 1, unit: 'session', icon: 'dumbbell', order: 2, createdAt: '2027-01-01' },
+    { id: 'hab_stretch', name: 'Stretch', category: 'Health', area: 'health', target: 1, unit: 'session', icon: 'sparkles', order: 3, createdAt: '2027-01-01' },
+    { id: 'hab_read', name: 'Read 10 pages', category: 'Mind', area: 'mind', target: 1, unit: 'done', icon: 'book', order: 4, createdAt: '2027-01-01' },
+    { id: 'hab_english', name: 'English', category: 'Mind', area: 'mind', target: 1, unit: 'practice', icon: 'message', order: 5, createdAt: '2027-01-01' },
+    { id: 'hab_reel', name: 'Film a reel', category: 'Mind', area: 'life', target: 1, unit: 'reel', icon: 'video', order: 6, createdAt: '2027-01-01' },
+    { id: 'hab_spend', name: 'Track daily spending', category: 'Money', area: 'money', target: 1, unit: 'logged', icon: 'wallet', order: 7, createdAt: '2027-01-01' },
+    { id: 'hab_nospend', name: 'No-spend day', category: 'Money', area: 'money', target: 1, unit: 'day', icon: 'piggy', order: 8, createdAt: '2027-01-01' },
+    { id: 'hab_vitd', name: 'Vitamin D', category: 'Vitamins & supplements', area: 'health', target: 1, unit: 'dose', icon: 'sun', order: 9, createdAt: '2027-01-01' },
+    { id: 'hab_mag', name: 'Magnesium', category: 'Vitamins & supplements', area: 'health', target: 1, unit: 'dose', icon: 'moon', order: 10, createdAt: '2027-01-01' },
   ];
 
-  // Exact tasks visible in the reference video (Today + Carry-Over Popup + Week history)
   const tasks = [
-    // Today (Frames 00:03, 00:04, 00:06, 00:07)
-    { id: 'tsk_t1', title: 'Film one reel', date: today, slot: 'morning', timeLabel: '10 AM', category: 'CONTENT', area: 'life', priority: 'high', completed: false, createdAt: today },
-    { id: 'tsk_t2', title: 'Answer the two enquiries', date: today, slot: 'afternoon', timeLabel: '3 PM', category: 'WORK', area: 'money', priority: 'normal', completed: false, createdAt: today },
-    { id: 'tsk_t3', title: 'Reply to Maria about Saturday', date: today, slot: 'afternoon', timeLabel: '', category: 'LIFE', area: 'life', priority: 'normal', completed: false, createdAt: today },
-    { id: 'tsk_t4', title: 'Yoga, 20 minutes', date: today, slot: 'evening', timeLabel: '7:30 PM', category: 'LIFE', area: 'health', priority: 'normal', completed: false, createdAt: today },
-    { id: 'tsk_t5', title: 'Plan tomorrow', date: today, slot: 'evening', timeLabel: '9:30 PM', category: 'LIFE', area: 'mind', priority: 'normal', completed: false, createdAt: today },
-    // Already completed today for 3/8 progress feel
-    { id: 'tsk_t6', title: 'Morning hydration & vitamins', date: today, slot: 'morning', timeLabel: '8 AM', category: 'HEALTH', area: 'health', priority: 'normal', completed: true, completedAt: today, createdAt: today },
-    { id: 'tsk_t7', title: 'Review weekly budget sheet', date: today, slot: 'morning', timeLabel: '9 AM', category: 'MONEY', area: 'money', priority: 'normal', completed: true, completedAt: today, createdAt: today },
-    { id: 'tsk_t8', title: 'Save Paris flight options', date: today, slot: 'morning', timeLabel: '9:30 AM', category: 'TRAVEL', area: 'travel', priority: 'normal', completed: true, completedAt: today, createdAt: today },
-
-    // Exact unfinished carry-over popup tasks (Frames 00:09, 00:10, 00:11)
-    { id: 'tsk_p1', title: 'Edit the Christmas reel', date: addDays(today, -3), slot: 'afternoon', timeLabel: '2 PM', category: 'CONTENT', area: 'life', priority: 'high', completed: false, createdAt: addDays(today, -3) },
-    { id: 'tsk_p2', title: 'Morning pages', date: addDays(today, -3), slot: 'evening', timeLabel: '', category: 'MIND', area: 'mind', priority: 'normal', completed: false, createdAt: addDays(today, -3) },
-    { id: 'tsk_p3', title: 'Book the dentist', date: addDays(today, -1), slot: 'afternoon', timeLabel: '', category: 'HEALTH', area: 'health', priority: 'normal', completed: false, createdAt: addDays(today, -1) },
-    { id: 'tsk_p4', title: 'Birthday gift for Marta', date: addDays(today, -1), slot: 'evening', timeLabel: '', category: 'LIFE', area: 'life', priority: 'normal', completed: false, createdAt: addDays(today, -1) },
+    { id: 'tsk_d1', title: 'Film one reel', date: start, slot: 'morning', timeLabel: '10 AM', category: 'CONTENT', area: 'life', priority: 'high', completed: false, createdAt: start },
+    { id: 'tsk_d2', title: 'Answer the two enquiries', date: start, slot: 'afternoon', timeLabel: '3 PM', category: 'WORK', area: 'money', priority: 'normal', completed: false, createdAt: start },
+    { id: 'tsk_d3', title: 'Yoga, 20 minutes', date: start, slot: 'evening', timeLabel: '7:30 PM', category: 'HEALTH', area: 'health', priority: 'normal', completed: false, createdAt: start },
+    { id: 'tsk_d4', title: 'Plan tomorrow', date: start, slot: 'evening', timeLabel: '9:30 PM', category: 'LIFE', area: 'mind', priority: 'normal', completed: false, createdAt: start },
+    { id: 'tsk_d5', title: 'Morning hydration & vitamins', date: start, slot: 'morning', timeLabel: '8 AM', category: 'HEALTH', area: 'health', priority: 'normal', completed: true, completedAt: start, createdAt: start },
   ];
 
-  // Add completed tasks across this week so "TASKS THIS WEEK" chart is populated dynamically
-  const sampleWeekTitles = [
-    ['Outline Q1 content ideas', 'CONTENT', 'life'],
-    ['30 min strength session', 'HEALTH', 'health'],
-    ['Client invoice follow-up', 'WORK', 'money'],
-    ['Read chapter 4 notes', 'MIND', 'mind'],
-    ['Pack travel toiletries', 'TRAVEL', 'travel'],
-    ['Grocery prep list', 'LIFE', 'life'],
-    ['Deep focus writing sprint', 'WORK', 'mind'],
-  ];
-  const slots = ['morning', 'afternoon', 'evening'];
-  let tid = 1;
-  weekDates.forEach((iso, dIdx) => {
-    if (iso === today) return;
-    const isPast = iso < today;
-    const count = 4 + (dIdx % 3);
-    for (let i = 0; i < count; i++) {
-      const [title, cat, area] = sampleWeekTitles[(dIdx + i) % sampleWeekTitles.length];
-      // Historical days in this week are marked completed so ONLY the 4 authentic carry-over tasks are pending!
-      const completed = isPast;
-      tasks.push({
-        id: `tsk_wk_${tid++}`,
-        title,
-        date: iso,
-        slot: slots[i % 3],
-        timeLabel: i === 0 ? '9 AM' : i === 1 ? '2 PM' : '6 PM',
-        category: cat,
-        area,
-        priority: i === 0 && dIdx === 2 ? 'high' : 'normal',
-        completed,
-        completedAt: completed ? iso : undefined,
-        createdAt: iso,
-      });
-    }
-  });
-
-  // Historical monthly task records for rich Annual Results wave chart
-  const areas = ['health', 'mind', 'travel', 'money', 'life'];
-  for (let m = 0; m < 12; m++) {
-    const waveBase = Math.round(8 + 5 * Math.sin((m / 11) * Math.PI * 1.6 - 0.5) + (seeded(m + 4) * 3));
-    for (let k = 0; k < waveBase; k++) {
-      const day = Math.min(26, 2 + k * 2);
-      const iso = `${activeYear}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      if (iso >= addDays(today, -7) && iso <= addDays(today, 2)) continue;
-      const done = iso <= today ? seeded(m * 31 + k * 11) > 0.22 : false;
-      tasks.push({
-        id: `tsk_yr_${m}_${k}`,
-        title: `Milestone check-in #${k + 1}`,
-        date: iso,
-        slot: slots[k % 3],
-        timeLabel: '',
-        category: areas[k % 5].toUpperCase(),
-        area: areas[k % 5],
-        priority: 'normal',
-        completed: done,
-        archived: !done && iso < addDays(today, -7),
-        completedAt: done ? iso : undefined,
-        createdAt: iso,
-      });
-    }
-  }
-
-  // Annual goals across all 5 balance areas + Creative
   const goals = [
-    { id: 'g_health', title: 'Consistent movement & hydration', area: 'health', label: 'Health', target: 100, current: 75, unit: '%', notes: 'Gym 4x/week, daily stretch & 8 glasses of water.' },
-    { id: 'g_travel', title: 'Autumn escape & passport stamps', area: 'travel', label: 'Travel', target: 3, current: 3, unit: 'trips', notes: 'Plan weekend escapes and capture memories.' },
-    { id: 'g_life', title: 'Present evenings & creative joy', area: 'life', label: 'Life', target: 100, current: 62, unit: '%', notes: 'Unplugged dinners, Sunday resets, filming weekly reels.' },
-    { id: 'g_money', title: 'Build calm emergency cushion', area: 'money', label: 'Money', target: 12000, current: 8040, unit: '$', notes: 'Automatic savings transfer + mindful no-spend days.' },
-    { id: 'g_creative', title: 'Publish 52 cozy reels this year', area: 'life', label: 'Creative', target: 52, current: 40, unit: 'reels', notes: 'One authentic short video every week.' },
-    { id: 'g_mind', title: 'Read 24 books & daily English', area: 'mind', label: 'Mind', target: 24, current: 19, unit: 'books', notes: '10 pages before sleep + 15 min speaking practice.' },
+    { id: 'g_health', label: 'Health', title: 'Consistent movement & hydration', area: 'health', current: 7, target: 10, unit: 'pts', notes: 'Gentle consistency all year.' },
+    { id: 'g_mind', label: 'Mind', title: 'Read 24 books in 2027', area: 'mind', current: 4, target: 24, unit: 'books', notes: '10 quiet pages before bed.' },
+    { id: 'g_travel', label: 'Travel', title: 'Two calm weekend escapes', area: 'travel', current: 1, target: 2, unit: 'trips', notes: 'Unplug and explore.' },
+    { id: 'g_money', label: 'Money', title: 'Build emergency savings', area: 'money', current: 3200, target: 10000, unit: '$', notes: 'Monthly calm savings habit.' },
+    { id: 'g_life', label: 'Life', title: 'Weekly creative moments', area: 'life', current: 8, target: 52, unit: 'reels', notes: 'Create gently every week.' },
   ];
 
-  // Habit Logs (Water starts at 4/8 today just like Frame 00:03!)
-  const habitLogs = [];
-  const startOfYr = new Date(activeYear, 0, 1, 12, 0, 0);
-  const endDay = fromISO(today);
-  for (let d = new Date(startOfYr); d <= endDay; d.setDate(d.getDate() + 1)) {
-    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const daySeed = d.getMonth() * 40 + d.getDate();
+  const habitLogs = [
+    { id: `hab_water__${start}`, habitId: 'hab_water', date: start, value: 4 },
+    { id: `hab_vitd__${start}`, habitId: 'hab_vitd', date: start, value: 1 },
+  ];
 
-    if (iso === today) {
-      habitLogs.push({ id: `hab_water__${iso}`, habitId: 'hab_water', date: iso, value: 4 });
-      habitLogs.push({ id: `hab_vitd__${iso}`, habitId: 'hab_vitd', date: iso, value: 1 });
-      habitLogs.push({ id: `hab_spend__${iso}`, habitId: 'hab_spend', date: iso, value: 1 });
-      continue;
-    }
-
-    // Recent week & historical consistency curves
-    const isRecent = iso >= addDays(today, -14);
-    for (let hIdx = 0; hIdx < habits.length; hIdx++) {
-      const h = habits[hIdx];
-      const r = seeded(daySeed * 7 + hIdx * 17);
-      const baseChance = h.area === 'travel' ? 0.85 : h.area === 'money' ? 0.78 : h.area === 'life' ? 0.82 : h.area === 'mind' ? 0.62 : 0.68;
-      if (h.target > 1) {
-        const val = r > 0.1 ? Math.max(2, Math.min(h.target, Math.round(3 + r * 5.2))) : 0;
-        if (val > 0) habitLogs.push({ id: `${h.id}__${iso}`, habitId: h.id, date: iso, value: val });
-      } else if (r < (isRecent ? baseChance + 0.08 : baseChance)) {
-        habitLogs.push({ id: `${h.id}__${iso}`, habitId: h.id, date: iso, value: 1 });
-      }
-    }
-  }
-
-  // Energy Logs across the year (rich pastel lilac → berry heatmap pattern like Frame 00:08)
   const energyLogs = [];
-  const notes = ['Calm & focused', 'Good momentum', 'Restorative evening', 'Busy morning, steady afternoon', 'Creative flow', 'Light & easy pace', 'Recharging today'];
-  for (let d = new Date(startOfYr); d <= endDay; d.setDate(d.getDate() + 1)) {
-    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const m = d.getMonth();
-    const dow = d.getDay();
-    const r = seeded(m * 97 + d.getDate() * 23 + 13);
-    // Natural alternating rhythm matching reference Energy Map
-    const seasonal = Math.sin((m / 11) * Math.PI * 1.4) * 0.75;
-    const alt = ((d.getDate() + dow) % 2 === 0 ? 0.45 : -0.35);
-    const raw = 2.6 + seasonal + alt + (r - 0.5) * 2.2;
-    const level = Math.max(1, Math.min(5, Math.round(raw)));
-    if (r > 0.16 || iso >= addDays(today, -10)) {
-      energyLogs.push({
-        date: iso,
-        level,
-        note: notes[(d.getDate() + m) % notes.length],
-      });
-    }
+  for (let i = 0; i < 6; i++) {
+    const iso = addDays(weekDates[i], 0);
+    const lvl = Math.max(2, Math.min(5, Math.round(2.5 + seeded(i + 5) * 2.5)));
+    energyLogs.push({ date: iso, level: lvl, note: 'Sample check-in' });
   }
 
   return {
     kv: [
-      { key: 'vision', value: vision },
-      { key: 'settings', value: settings },
-      { key: 'metrics', value: metrics },
-      { key: 'seeded', value: true },
+      {
+        key: 'vision',
+        value: {
+          label: 'LUMA · 2027',
+          subtitle: 'Sample preview mode',
+          prefix: 'My energy is precious, and ',
+          highlight: 'I choose where it goes.',
+          suffix: '',
+        },
+      },
+      {
+        key: 'settings',
+        value: {
+          year: 2027,
+          weekStartsOn: 1,
+          theme: 'blush',
+          mode: 'light',
+          wallpaper: 'blush-clouds',
+          wallpaperOpacity: 88,
+          autoOpenCarryOver: false,
+          showCompletedTasks: true,
+        },
+      },
+      {
+        key: 'metrics',
+        value: {
+          savedAmount: 3200,
+          savedGoal: 10000,
+          booksRead: 4,
+          booksGoal: 24,
+          projectsCount: 3,
+          focusHours: 42,
+        },
+      },
+      { key: 'schemaVersion', value: 3 },
     ],
     tasks,
     habits,
@@ -612,10 +741,10 @@ function createSeedData() {
 
 /* ===== js/state.js ===== */
 /* =========================================================
-   PROJECT 2027 — REACTIVE STATE & DYNAMIC ANALYTICS
-   Every chart, percentage, streak & counter is computed live
-   from actual IndexedDB records — zero hardcoded display stats.
+   LUMA — REACTIVE STATE, THEMES & DYNAMIC 2027 ANALYTICS
+   Fresh blank start · Zero hardcoded display statistics
    ========================================================= */
+
 
 
 
@@ -629,44 +758,56 @@ const LIFE_AREAS = [
 
 const HABIT_CATEGORIES = ['Health', 'Mind', 'Money', 'Vitamins & supplements'];
 
+const THEMES = [
+  { id: 'blush', name: 'Blush Clouds', wallpaper: 'blush-clouds.jpg', swatch: '#d4316f', desc: 'Sleepy moon & pink clouds', recommendedMode: 'light' },
+  { id: 'matcha', name: 'Matcha Cat', wallpaper: 'matcha-cat.jpg', swatch: '#4c8c64', desc: 'Cozy cat, tea & sage', recommendedMode: 'light' },
+  { id: 'lavender', name: 'Lavender Sky', wallpaper: 'lavender-sky.jpg', swatch: '#7a5bc7', desc: 'Sleepy cloud & gold stars', recommendedMode: 'light' },
+  { id: 'peach', name: 'Peach Picnic', wallpaper: 'peach-picnic.jpg', swatch: '#d86744', desc: 'Strawberries & warm cream', recommendedMode: 'light' },
+  { id: 'midnight', name: 'Midnight Kitty', wallpaper: 'midnight-kitty.jpg', swatch: '#eb78aa', desc: 'Starry dark night cat', recommendedMode: 'dark' },
+  { id: 'minimal', name: 'Pure Minimal', wallpaper: '', swatch: '#6a6274', desc: 'Clean solid canvas', recommendedMode: 'light' },
+];
+
 class Store {
   constructor() {
+    const now = new Date();
     this.route = 'dashboard';
     this.selectedDate = todayISO();
-    this.habitsRange = 'week'; // today | week | year
-    this.energyYear = new Date().getFullYear();
-    this.calendarYear = new Date().getFullYear();
-    this.calendarMonth = new Date().getMonth();
+    this.habitsRange = 'week';
+    this.energyYear = now.getFullYear();
+    this.calendarYear = now.getFullYear();
+    this.calendarMonth = now.getMonth();
     this.waveSeries = { energy: true, habits: true, tasks: true, balance: true };
 
     this.vision = {
-      label: 'PROJECT 2027 · VISION',
-      subtitle: 'Your one-year promise, always in sight',
+      label: `LUMA · ${now.getFullYear()}`,
+      subtitle: 'Click to edit your vision',
       prefix: 'My energy is precious, and ',
       highlight: 'I choose where it goes.',
       suffix: '',
     };
     this.settings = {
-      year: 2027,
+      year: now.getFullYear(),
       weekStartsOn: 1,
-      tint: 'blush',
+      theme: 'blush',
+      mode: 'light',
+      wallpaper: 'blush-clouds',
+      wallpaperOpacity: 96,
       autoOpenCarryOver: false,
       showCompletedTasks: true,
-      dailyEnergyTarget: 75,
     };
     this.metrics = {
       savedAmount: 0,
-      savedGoal: 12000,
+      savedGoal: 0,
       booksRead: 0,
-      booksGoal: 24,
+      booksGoal: 0,
       projectsCount: 0,
       focusHours: 0,
     };
 
     this.tasks = [];
     this.habits = [];
-    this.habitLogs = []; // [{ id: `${habitId}__${date}`, habitId, date, value }]
-    this.energyLogs = []; // [{ date, level: 1..5, note }]
+    this.habitLogs = [];
+    this.energyLogs = [];
     this.goals = [];
 
     this._habitLogMap = new Map();
@@ -698,10 +839,9 @@ class Store {
 
   async init() {
     await db.init();
-    const seeded = await db.getKV('seeded', false);
-    if (!seeded) {
-      const seed = createSeedData();
-      await db.importAll(seed);
+    const version = await db.getKV('schemaVersion', 0);
+    if (version < 3) {
+      await db.importAll(createBlankData());
     }
     await this.reloadFromDB();
     this._ready = true;
@@ -728,12 +868,65 @@ class Store {
     this.habitLogs = habitLogs || [];
     this.energyLogs = energyLogs || [];
     this.goals = goals || [];
+    this.energyYear = this.settings.year || 2027;
     this._rebuildIndexes();
     this.applyTheme();
   }
 
   applyTheme() {
-    document.documentElement.dataset.tint = this.settings.tint || 'blush';
+    const root = document.documentElement;
+    const themeId = this.settings.theme || 'blush';
+    const mode = this.settings.mode || 'light';
+    root.dataset.theme = themeId;
+    root.dataset.mode = mode;
+
+    const themeDef = THEMES.find(t => t.id === themeId) || THEMES[0];
+    const wpFile = this.settings.wallpaper === 'none'
+      ? ''
+      : this.settings.wallpaper
+        ? `${this.settings.wallpaper}.jpg`
+        : themeDef.wallpaper;
+
+    const op = Math.max(0, Math.min(100, Number(this.settings.wallpaperOpacity ?? 96))) / 100;
+    const wpLayer = document.getElementById('wallpaper-layer');
+    if (!wpFile || themeId === 'minimal') {
+      root.style.setProperty('--wallpaper-opacity', '0');
+      if (wpLayer) wpLayer.style.backgroundImage = 'none';
+    } else {
+      root.style.setProperty('--wallpaper-opacity', String(op));
+      if (wpLayer) wpLayer.style.backgroundImage = `url('./wallpapers/${wpFile}')`;
+    }
+
+    renderThemeDoodleLayer(themeId);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', mode === 'dark' ? '#191625' : '#f7e6ee');
+    }
+  }
+
+  async toggleMode() {
+    const nextMode = this.settings.mode === 'dark' ? 'light' : 'dark';
+    const patch = { mode: nextMode };
+    // Smoothly pair dark mode with Midnight Kitty if coming from a bright light wallpaper
+    if (nextMode === 'dark' && this.settings.theme === 'blush' && this.settings.wallpaper === 'blush-clouds') {
+      patch.theme = 'midnight';
+      patch.wallpaper = 'midnight-kitty';
+    } else if (nextMode === 'light' && this.settings.theme === 'midnight') {
+      patch.theme = 'blush';
+      patch.wallpaper = 'blush-clouds';
+    }
+    await this.updateSettings(patch);
+  }
+
+  async selectTheme(themeId) {
+    const found = THEMES.find(t => t.id === themeId);
+    if (!found) return;
+    await this.updateSettings({
+      theme: found.id,
+      wallpaper: found.wallpaper ? found.wallpaper.replace(/\.jpg$/, '') : 'none',
+      mode: found.id === 'midnight' ? 'dark' : this.settings.mode === 'dark' && found.id === 'minimal' ? 'dark' : found.recommendedMode,
+    });
   }
 
   // -------- Navigation --------
@@ -772,7 +965,7 @@ class Store {
     const task = {
       id: uid('tsk'),
       title: (data.title || 'New task').trim(),
-      date: data.date || this.selectedDate || todayISO(),
+      date: data.date || this.selectedDate || defaultStartISO(),
       slot: data.slot || 'morning',
       timeLabel: (data.timeLabel || '').trim(),
       category: (data.category || 'LIFE').trim().toUpperCase(),
@@ -829,7 +1022,7 @@ class Store {
   }
 
   async moveAllOverdueToToday() {
-    const t = todayISO();
+    const t = defaultStartISO();
     const overdue = this.getOverdueTasks();
     for (const task of overdue) {
       const idx = this.tasks.findIndex(x => x.id === task.id);
@@ -964,32 +1157,39 @@ class Store {
     this.emit('goals');
   }
 
-  // -------- Reset / Restore --------
+  // -------- Reset / Optional Preview --------
   async resetToEmpty() {
-    await db.clearAll();
-    await db.setKV('seeded', true);
-    await db.setKV('vision', {
-      label: 'PROJECT 2027 · VISION',
-      subtitle: 'Click to write your promise',
-      prefix: 'My energy is precious, and ',
-      highlight: 'I choose where it goes.',
-      suffix: '',
-    });
-    await db.setKV('settings', this.settings);
-    await db.setKV('metrics', { savedAmount: 0, savedGoal: 10000, booksRead: 0, booksGoal: 12, projectsCount: 0, focusHours: 0 });
+    const keptTheme = {
+      theme: this.settings.theme,
+      mode: this.settings.mode,
+      wallpaper: this.settings.wallpaper,
+      wallpaperOpacity: this.settings.wallpaperOpacity,
+    };
+    await db.importAll(createBlankData());
     await this.reloadFromDB();
+    await this.updateSettings(keptTheme);
+    this.selectedDate = defaultStartISO();
+    this.energyYear = 2027;
+    this.calendarYear = 2027;
+    this.calendarMonth = 0;
     this.emit('reset');
   }
 
   async restoreDemoData() {
-    const seed = createSeedData();
-    await db.importAll(seed);
+    const keptTheme = {
+      theme: this.settings.theme,
+      mode: this.settings.mode,
+      wallpaper: this.settings.wallpaper,
+      wallpaperOpacity: this.settings.wallpaperOpacity,
+    };
+    await db.importAll(createDemoData());
     await this.reloadFromDB();
+    await this.updateSettings(keptTheme);
     this.emit('reset');
   }
 
   // =========================================================
-  // REAL COMPUTED ANALYTICS (Zero hardcoded display values!)
+  // LIVE ANALYTICS (100% computed from actual records)
   // =========================================================
 
   getTasksForDate(iso) {
@@ -997,13 +1197,13 @@ class Store {
   }
 
   getOverdueTasks() {
-    const t = todayISO();
+    const ref = defaultStartISO();
     return this.tasks
-      .filter(task => !task.completed && !task.archived && task.date < t)
+      .filter(task => !task.completed && !task.archived && task.date < ref)
       .sort((a, b) => a.date.localeCompare(b.date));
   }
 
-  getTasksThisWeek(refISO = todayISO()) {
+  getTasksThisWeek(refISO = defaultStartISO()) {
     const dates = getWeekDates(refISO, this.settings.weekStartsOn);
     const inWeek = this.tasks.filter(t => dates.includes(t.date));
     const done = inWeek.filter(t => t.completed).length;
@@ -1026,12 +1226,12 @@ class Store {
     const categories = Object.entries(catMap)
       .map(([name, v]) => ({ name, done: v.done, total: v.total, pct: v.total ? Math.round((v.done / v.total) * 100) : 0 }))
       .sort((a, b) => b.total - a.total)
-      .slice(0, 4);
+      .slice(0, 3);
 
     return { done, total, pct: total ? Math.round((done / total) * 100) : 0, byDay, categories };
   }
 
-  getHabitsThisWeek(refISO = todayISO()) {
+  getHabitsThisWeek(refISO = defaultStartISO()) {
     const dates = getWeekDates(refISO, this.settings.weekStartsOn);
     const totalHabits = Math.max(1, this.habits.length);
     const byDay = dates.map(iso => {
@@ -1042,8 +1242,9 @@ class Store {
       const dow = WEEKDAYS_SHORT[fromISO(iso).getDay()];
       return { iso, label: dow.slice(0, 1), fullLabel: dow, pct: this.habits.length ? Math.round((score / totalHabits) * 100) : 0 };
     });
-    const activeDays = byDay.filter(d => d.iso <= todayISO());
-    const avg = activeDays.length ? Math.round(activeDays.reduce((s, d) => s + d.pct, 0) / activeDays.length) : 0;
+    const avg = this.habits.length
+      ? Math.round(byDay.reduce((s, d) => s + d.pct, 0) / byDay.length)
+      : 0;
     return { avg, byDay };
   }
 
@@ -1051,7 +1252,7 @@ class Store {
     const habit = this.habits.find(h => h.id === habitId);
     if (!habit) return 0;
     let streak = 0;
-    let cursor = todayISO();
+    let cursor = this.selectedDate || defaultStartISO();
     if (!this.isHabitDone(habit, cursor)) cursor = addDays(cursor, -1);
     for (let i = 0; i < 400; i++) {
       if (this.isHabitDone(habit, cursor)) {
@@ -1071,9 +1272,9 @@ class Store {
     return Math.round((sum / dates.length) * 100);
   }
 
-  getEnergyStats(refISO = todayISO()) {
+  getEnergyStats(refISO = defaultStartISO()) {
     const recent = [];
-    for (let i = 9; i >= 0; i--) {
+    for (let i = 6; i >= 0; i--) {
       const iso = addDays(refISO, -i);
       const entry = this.getEnergy(iso);
       const dow = WEEKDAYS_SHORT[fromISO(iso).getDay()];
@@ -1116,12 +1317,10 @@ class Store {
     };
   }
 
-  // Real computed 5-area Life Balance Wheel scores (0..100%)
   getLifeBalance() {
-    const t = todayISO();
-    const last30 = Array.from({ length: 30 }, (_, i) => addDays(t, -i));
+    const ref = this.selectedDate || defaultStartISO();
+    const last30 = Array.from({ length: 30 }, (_, i) => addDays(ref, -i));
     const areas = LIFE_AREAS.map(area => {
-      // Combine: habit completion (45%), task completion (30%), goal progress (25%)
       const areaHabits = this.habits.filter(h => h.area === area.id);
       let habitPct = null;
       if (areaHabits.length) {
@@ -1130,7 +1329,7 @@ class Store {
         habitPct = hSum / areaHabits.length;
       }
 
-      const areaTasks = this.tasks.filter(tk => tk.area === area.id && tk.date <= t);
+      const areaTasks = this.tasks.filter(tk => tk.area === area.id);
       const taskPct = areaTasks.length ? (areaTasks.filter(tk => tk.completed).length / areaTasks.length) * 100 : null;
 
       const areaGoals = this.goals.filter(g => g.area === area.id);
@@ -1140,7 +1339,7 @@ class Store {
 
       const parts = [];
       if (habitPct !== null) parts.push([habitPct, 0.45]);
-      if (taskPct !== null) parts.push([taskPct, 0.30]);
+      if (taskPct !== null) parts.push([taskPct, 0.3]);
       if (goalPct !== null) parts.push([goalPct, 0.25]);
 
       const score = parts.length
@@ -1186,13 +1385,7 @@ class Store {
       const activeParts = [energyVal, tasksVal, habitsVal].filter(v => v > 0);
       const balanceVal = activeParts.length ? Math.round(activeParts.reduce((a, b) => a + b, 0) / activeParts.length) : 0;
 
-      series.push({
-        month: MONTHS_SHORT[m],
-        energy: energyVal,
-        habits: habitsVal,
-        tasks: tasksVal,
-        balance: balanceVal,
-      });
+      series.push({ month: MONTHS_SHORT[m], energy: energyVal, habits: habitsVal, tasks: tasksVal, balance: balanceVal });
     }
     return series;
   }
@@ -1206,9 +1399,11 @@ class Store {
       ...this.tasks.filter(t => t.completed).map(t => t.date),
     ]).size;
 
+    const targetYear = this.settings.year || 2027;
     const now = new Date();
-    const endOfYear = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
-    const weeksLeft = Math.max(0, Math.ceil((endOfYear - now) / (86400000 * 7)));
+    const ref = now.getFullYear() === targetYear ? now : new Date(targetYear, 0, 1);
+    const endOfYear = new Date(targetYear, 11, 31, 23, 59, 59);
+    const weeksLeft = Math.max(0, Math.min(52, Math.ceil((endOfYear - ref) / (86400000 * 7))));
 
     return {
       tasksDone,
@@ -1226,6 +1421,198 @@ class Store {
 const store = new Store();
 
 
+/* ===== js/notifications.js ===== */
+/* =========================================================
+   LUMA — HOURLY OS / PHONE NOTIFICATIONS MODULE
+   Uses native Web Notifications API + Service Worker
+   showNotification (appears OUTSIDE the app on phone/desktop).
+   Also provides 1-click offline .ics calendar alarm export
+   for guaranteed phone alerts even when browser is closed.
+   ========================================================= */
+
+
+
+const DEFAULT_NOTIF = {
+  enabled: false,
+  intervalMinutes: 60, // every 1 hour
+  quietStart: 22,      // 10 PM
+  quietEnd: 8,         // 8 AM
+  message: 'Check in with your tasks, water & energy ✨',
+  lastSentAt: 0,
+};
+
+let timerId = null;
+
+function getNotifConfig() {
+  return { ...DEFAULT_NOTIF, ...(store.settings.notifications || {}) };
+}
+
+async function saveNotifConfig(patch) {
+  const next = { ...getNotifConfig(), ...patch };
+  await store.updateSettings({ notifications: next });
+  startReminderLoop();
+  return next;
+}
+
+function isQuietHour(hour, quietStart, quietEnd) {
+  if (quietStart === quietEnd) return false;
+  if (quietStart > quietEnd) return hour >= quietStart || hour < quietEnd;
+  return hour >= quietStart && hour < quietEnd;
+}
+
+function notificationsSupported() {
+  return typeof window !== 'undefined' && 'Notification' in window;
+}
+
+async function requestNotificationPermission() {
+  if (!notificationsSupported()) return 'unsupported';
+  if (Notification.permission === 'granted') return 'granted';
+  try {
+    return await Notification.requestPermission();
+  } catch {
+    return 'denied';
+  }
+}
+
+async function showNativeNotification(title, body) {
+  if (!notificationsSupported() || Notification.permission !== 'granted') return false;
+  const options = {
+    body: body || 'Time for a gentle check-in with luma.',
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
+    tag: 'luma-hourly-checkin',
+    renotify: true,
+    vibrate: [120, 60, 120],
+    data: { url: './index.html#/today' },
+  };
+  try {
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg && typeof reg.showNotification === 'function') {
+        await reg.showNotification(title, options);
+        return true;
+      }
+    }
+    // Direct fallback (works on desktop browsers too)
+    new Notification(title, options);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function checkAndSendScheduledReminder() {
+  const cfg = getNotifConfig();
+  if (!cfg.enabled) return false;
+  if (!notificationsSupported() || Notification.permission !== 'granted') return false;
+
+  const now = Date.now();
+  const h = new Date(now).getHours();
+  if (isQuietHour(h, Number(cfg.quietStart), Number(cfg.quietEnd))) return false;
+
+  const intervalMs = Math.max(15, Number(cfg.intervalMinutes) || 60) * 60 * 1000;
+  if (now - Number(cfg.lastSentAt || 0) < intervalMs) return false;
+
+  const t = todayISO();
+  const pending = store.tasks.filter(x => x.date === t && !x.completed).length;
+  const dynamicBody = pending > 0
+    ? `${pending} task${pending === 1 ? '' : 's'} left today · ${cfg.message}`
+    : cfg.message;
+
+  const sent = await showNativeNotification('luma 🧿', dynamicBody);
+  if (sent) {
+    await store.updateSettings({ notifications: { ...cfg, lastSentAt: now } });
+  }
+  return sent;
+}
+
+function startReminderLoop() {
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  const cfg = getNotifConfig();
+  if (!cfg.enabled) return;
+
+  // Check every 60s (so even after phone wakes from sleep, overdue reminder fires!)
+  timerId = setInterval(() => {
+    checkAndSendScheduledReminder();
+  }, 60 * 1000);
+}
+
+// Re-check immediately whenever user unlocks phone or switches back to browser
+function bindReminderLifecycle() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkAndSendScheduledReminder();
+  });
+  window.addEventListener('focus', () => checkAndSendScheduledReminder());
+  startReminderLoop();
+}
+
+// Request durable persistent storage so phone/browser never auto-clears IndexedDB
+async function requestPersistentStorage() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      await navigator.storage.persist();
+    }
+  } catch {
+    /* ignore gracefully */
+  }
+}
+
+// 1-click offline .ics Calendar Alarm export (guaranteed phone alerts even when browser is closed!)
+function downloadHourlyCalendarICS() {
+  const cfg = getNotifConfig();
+  const startH = Number(cfg.quietEnd) || 8;
+  const endH = Number(cfg.quietStart) || 22;
+  const today = new Date();
+  const y = today.getFullYear();
+  const m = String(today.getMonth() + 1).padStart(2, '0');
+  const d = String(today.getDate()).padStart(2, '0');
+  const stepHours = Math.max(1, Math.round((Number(cfg.intervalMinutes) || 60) / 60));
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//luma//Offline Hourly Reminders//EN',
+    'CALSCALE:GREGORIAN',
+    'X-WR-CALNAME:luma Hourly Check-ins',
+  ];
+
+  const safeMsg = String(cfg.message || 'Check in with luma').replace(/[,;\n]/g, ' ');
+  for (let h = startH; h < endH; h += stepHours) {
+    const hh = String(h).padStart(2, '0');
+    const hhEnd = String(Math.min(23, h)).padStart(2, '0');
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:luma-hourly-${hh}@offline`,
+      `DTSTART:${y}${m}${d}T${hh}0000`,
+      `DTEND:${y}${m}${d}T${hhEnd}0500`,
+      'RRULE:FREQ=DAILY',
+      `SUMMARY:luma check-in (${hh}:00)`,
+      `DESCRIPTION:${safeMsg}`,
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${safeMsg}`,
+      'TRIGGER:PT0M',
+      'END:VALARM',
+      'END:VEVENT'
+    );
+  }
+  lines.push('END:VCALENDAR');
+
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'luma-hourly-reminders.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
 /* ===== js/backup.js ===== */
 /* =========================================================
    PROJECT 2027 — DATA BACKUP, VALIDATION & RESTORATION
@@ -1234,8 +1621,8 @@ const store = new Store();
 
 
 
-const BACKUP_FORMAT = 'project-2027-backup';
-const BACKUP_VERSION = 1;
+const BACKUP_FORMAT = 'luma-backup';
+const BACKUP_VERSION = 2;
 
 async function buildBackupPayload() {
   const data = await db.exportAll();
@@ -1243,7 +1630,7 @@ async function buildBackupPayload() {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
-    app: 'Project 2027 — Offline Personal Life Planner',
+    app: 'luma — 2027 Offline Planner',
     counts: {
       tasks: data.tasks.length,
       habits: data.habits.length,
@@ -1261,7 +1648,7 @@ async function downloadBackupJSON() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `project-2027-backup-${todayISO()}.json`;
+  a.download = `luma-backup-${todayISO()}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1421,11 +1808,11 @@ function renderLifeBalanceWheel(areas, size = 300) {
 
     return `
       <g class="wheel-wedge" data-area="${a.id}" data-tip="${escapeHTML(tipHTML)}">
-        <path d="${bgPath}" fill="${a.colorA}" fill-opacity="0.22" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-        <path d="${valPath}" fill="url(#wheelGrad_${a.id})" stroke="rgba(255,255,255,0.9)" stroke-width="1.6"/>
+        <path d="${bgPath}" fill="${a.colorA}" fill-opacity="0.22" stroke="var(--surface-strong)" stroke-width="1.2"/>
+        <path d="${valPath}" fill="url(#wheelGrad_${a.id})" stroke="var(--surface-strong)" stroke-width="1.6"/>
         <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle"
-              font-size="13.5" font-weight="700" fill="#2f1825"
-              style="paint-order:stroke;stroke:rgba(255,252,253,0.72);stroke-width:3.5px;stroke-linejoin:round;font-variant-numeric:tabular-nums;">
+              font-size="13.5" font-weight="700" fill="var(--ink)"
+              style="paint-order:stroke;stroke:var(--wheel-label-stroke);stroke-width:3.5px;stroke-linejoin:round;font-variant-numeric:tabular-nums;">
           ${a.score}%
         </text>
       </g>`;
@@ -1449,8 +1836,8 @@ function renderLifeBalanceWheel(areas, size = 300) {
         ${guides}
         ${wedges}
       </g>
-      <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="rgba(255,252,253,0.94)" stroke="rgba(232,192,212,0.55)" stroke-width="1.5"/>
-      <circle cx="${cx}" cy="${cy}" r="5" fill="#d4316f" opacity="0.24"/>
+      <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="var(--wheel-center)" stroke="var(--border)" stroke-width="1.4"/>
+      <circle cx="${cx}" cy="${cy}" r="5" fill="var(--accent)" opacity="0.32"/>
     </svg>`;
 }
 
@@ -1471,13 +1858,13 @@ function renderWeeklyTasksChart(byDay) {
     const x = cx - barW / 2;
     const pct = d.total ? Math.round((d.done / d.total) * 100) : 0;
     const bh = d.total ? Math.max(6, (pct / 100) * maxBarH) : 4;
-    const fill = pct >= 80 ? '#d4316f' : pct >= 40 ? '#e678a3' : d.total ? '#f0b6cc' : 'rgba(226,186,206,0.32)';
+    const fill = pct >= 80 ? 'var(--accent)' : pct >= 40 ? 'var(--accent-mid)' : d.total ? 'var(--accent-soft)' : 'var(--energy-0)';
     const tip = `<strong>${d.fullLabel}</strong><br/>${d.done} of ${d.total} tasks (${pct}%)`;
     return `
       <g class="chart-hover" data-tip="${escapeHTML(tip)}">
-        <rect x="${x.toFixed(1)}" y="${(baseY - maxBarH).toFixed(1)}" width="${barW.toFixed(1)}" height="${maxBarH}" rx="${(barW / 2).toFixed(1)}" fill="rgba(234,204,219,0.25)"/>
+        <rect x="${x.toFixed(1)}" y="${(baseY - maxBarH).toFixed(1)}" width="${barW.toFixed(1)}" height="${maxBarH}" rx="${(barW / 2).toFixed(1)}" fill="var(--surface-muted)"/>
         <rect x="${x.toFixed(1)}" y="${(baseY - bh).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(barW / 2).toFixed(1)}" fill="${fill}"/>
-        <text x="${cx.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="9" font-weight="600" fill="#a27d90">${d.label}</text>
+        <text x="${cx.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink-subtle)">${d.label}</text>
       </g>`;
   }).join('');
 
@@ -1521,8 +1908,8 @@ function renderHabitsSparkline(byDay, avg) {
     return `
       <g class="chart-hover" data-tip="${escapeHTML(tip)}">
         <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="transparent"/>
-        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="#fffafd" stroke="#d4316f" stroke-width="1.8"/>
-        <text x="${p.x.toFixed(1)}" y="${h - 3}" text-anchor="middle" font-size="9" font-weight="600" fill="#a27d90">${p.label}</text>
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="var(--wheel-center)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="${p.x.toFixed(1)}" y="${h - 3}" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink-subtle)">${p.label}</text>
       </g>`;
   }).join('');
 
@@ -1530,13 +1917,13 @@ function renderHabitsSparkline(byDay, avg) {
     <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Habits consistency sparkline">
       <defs>
         <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e3568d" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#f7dce8" stop-opacity="0.03"/>
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"/>
         </linearGradient>
       </defs>
-      <line x1="${padX}" y1="${avgY.toFixed(1)}" x2="${w - padX}" y2="${avgY.toFixed(1)}" stroke="rgba(212,49,111,0.28)" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="${padX}" y1="${avgY.toFixed(1)}" x2="${w - padX}" y2="${avgY.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3"/>
       <path d="${area}" fill="url(#sparkFill)"/>
-      <path d="${line}" fill="none" stroke="#d4316f" stroke-width="2" stroke-linecap="round"/>
+      <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
       ${dots}
     </svg>`;
 }
@@ -1557,17 +1944,17 @@ function renderEnergyMiniBars(recent) {
     const cx = padX + colW * i + colW / 2;
     const x = cx - barW / 2;
     const bh = d.level ? Math.max(7, (d.level / 5) * maxBarH) : 4;
-    const fill = d.level >= 5 ? '#c62463'
-      : d.level === 4 ? '#d94881'
-      : d.level === 3 ? '#e678a3'
-      : d.level === 2 ? '#efa4c1'
-      : d.level === 1 ? '#f4c8da'
-      : 'rgba(226,186,206,0.32)';
+    const fill = d.level >= 5 ? 'var(--energy-5)'
+      : d.level === 4 ? 'var(--energy-4)'
+      : d.level === 3 ? 'var(--energy-3)'
+      : d.level === 2 ? 'var(--energy-2)'
+      : d.level === 1 ? 'var(--energy-1)'
+      : 'var(--energy-0)';
     const tip = `<strong>${d.fullLabel} · ${d.iso.slice(5)}</strong><br/>Energy: ${d.level ? `${d.pct}% (${d.level}/5)` : 'Not logged'}${d.note ? `<br/><em>${escapeHTML(d.note)}</em>` : ''}`;
     return `
       <g class="chart-hover" data-tip="${escapeHTML(tip)}">
         <rect x="${x.toFixed(1)}" y="${(baseY - bh).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}"/>
-        <text x="${cx.toFixed(1)}" y="${h - 2}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#a27d90">${d.label}</text>
+        <text x="${cx.toFixed(1)}" y="${h - 2}" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--ink-subtle)">${d.label}</text>
       </g>`;
   }).join('');
 
@@ -1710,6 +2097,7 @@ function bindChartTooltips() {
 
 
 
+
 const modalRoot = () => document.getElementById('modal-root');
 const toastRoot = () => document.getElementById('toast-root');
 
@@ -1770,7 +2158,7 @@ function showToast(message, actionLabel = null, onAction = null) {
    1. EXACT UNFINISHED TASKS CARRY-OVER POPUP (Frames 00:09–00:11)
    --------------------------------------------------------- */
 function openCarryOverPopup() {
-  const t = todayISO();
+  const t = defaultStartISO();
   let datePickerTaskId = null;
 
   function render() {
@@ -1880,7 +2268,7 @@ function openTaskModal(existing = null, defaults = null) {
   const isEdit = Boolean(existing && existing.id);
   const d = isEdit ? existing : {
     title: '',
-    date: defaults?.date || store.selectedDate || todayISO(),
+    date: defaults?.date || store.selectedDate || defaultStartISO(),
     slot: defaults?.slot || 'morning',
     timeLabel: '',
     category: 'LIFE',
@@ -2443,9 +2831,9 @@ function openBackupSettingsModal(tab = 'backup') {
 
           <div class="divider"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
-            <span class="card-caption">Reset workspace records</span>
+            <span class="card-caption">Reset workspace</span>
             <div style="display:flex;gap:8px;">
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-restore-demo">${icon('refresh')} Restore Demo Data</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-restore-demo">${icon('refresh')} Load Sample Preview</button>
               <button type="button" class="btn btn-danger btn-sm" id="btn-clear-all">${icon('trash')} Clear All Data</button>
             </div>
           </div>
@@ -2464,11 +2852,8 @@ function openBackupSettingsModal(tab = 'backup') {
             </div>
           </div>
           <div class="field">
-            <label for="st-tint">Blush palette softness</label>
-            <select id="st-tint" class="select">
-              <option value="blush" ${store.settings.tint === 'blush' ? 'selected' : ''}>Petal Blush (Reference exact)</option>
-              <option value="pearl" ${store.settings.tint === 'pearl' ? 'selected' : ''}>Rose Pearl</option>
-            </select>
+            <label for="st-tint">Theme shortcut</label>
+            <button type="button" class="btn btn-soft btn-sm" id="st-open-themes">${icon('palette')} Open Themes &amp; Wallpapers</button>
           </div>
           <label style="display:flex;align-items:center;gap:9px;font-size:12.5px;margin-top:8px;cursor:pointer;">
             <input type="checkbox" id="st-carry" ${store.settings.autoOpenCarryOver ? 'checked' : ''} />
@@ -2555,11 +2940,11 @@ function openBackupSettingsModal(tab = 'backup') {
         showToast('All local data cleared');
       });
     } else if (tab === 'settings') {
+      backdrop.querySelector('#st-open-themes')?.addEventListener('click', () => openThemeModal());
       backdrop.querySelector('#btn-save-settings').addEventListener('click', async () => {
         await store.updateSettings({
           year: Number(backdrop.querySelector('#st-year').value) || 2027,
           weekStartsOn: Number(backdrop.querySelector('#st-week').value),
-          tint: backdrop.querySelector('#st-tint').value,
           autoOpenCarryOver: backdrop.querySelector('#st-carry').checked,
         });
         closeModal();
@@ -2571,235 +2956,397 @@ function openBackupSettingsModal(tab = 'backup') {
   render();
 }
 
+/* ---------------------------------------------------------
+   9. THEMES & CARTOON WALLPAPERS PICKER MODAL
+   --------------------------------------------------------- */
+function openThemeModal() {
+  function render() {
+    const mode = store.settings.mode || 'light';
+    const activeTheme = store.settings.theme || 'blush';
+    const opacity = Number(store.settings.wallpaperOpacity ?? 72);
+
+    const tiles = THEMES.map(t => {
+      const bgStyle = t.wallpaper
+        ? `background-image:url('./wallpapers/${t.wallpaper}')`
+        : `background:linear-gradient(135deg, ${mode === 'dark' ? '#252131, #191622' : '#f7f5f9, #e6e2ec'})`;
+      return `
+        <button type="button" class="theme-tile ${activeTheme === t.id ? 'active' : ''}" data-pick-theme="${t.id}">
+          <div class="theme-thumb" style="${bgStyle}">
+            <span class="theme-swatch-dot" style="background:${t.swatch}"></span>
+          </div>
+          <div class="theme-tile-meta">
+            <div class="theme-tile-name">${escapeHTML(t.name)}</div>
+            <div class="theme-tile-desc">${escapeHTML(t.desc)}</div>
+          </div>
+        </button>`;
+    }).join('');
+
+    const backdrop = openModalShell(`
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h2 class="modal-title">Themes &amp; Wallpapers</h2>
+        </div>
+        <button class="btn-icon" data-close-modal aria-label="Close">${icon('x')}</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <span class="micro-label">APPEARANCE</span>
+          <div class="segmented" role="tablist" aria-label="Light or Dark mode">
+            <button type="button" class="seg-btn ${mode === 'light' ? 'active' : ''}" data-pick-mode="light">${icon('sun')} Light</button>
+            <button type="button" class="seg-btn ${mode === 'dark' ? 'active' : ''}" data-pick-mode="dark">${icon('moon')} Dark</button>
+          </div>
+        </div>
+
+        <div class="micro-label" style="margin-bottom:10px;">CARTOON WALLPAPER THEMES (OFFLINE)</div>
+        <div class="theme-grid">${tiles}</div>
+
+        <div style="margin-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="micro-label">WALLPAPER SOFTNESS</span>
+            <span class="card-caption tabular">${opacity}%</span>
+          </div>
+          <input type="range" id="wp-opacity" min="0" max="100" value="${opacity}" style="width:100%;accent-color:var(--accent);" />
+        </div>
+      </div>
+      <div class="modal-foot end">
+        <button type="button" class="btn btn-primary" data-close-modal>Done</button>
+      </div>
+    `, { wide: true });
+
+    backdrop.querySelectorAll('[data-pick-mode]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await store.updateSettings({ mode: btn.dataset.pickMode });
+        render();
+      });
+    });
+
+    backdrop.querySelectorAll('[data-pick-theme]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await store.selectTheme(btn.dataset.pickTheme);
+        render();
+      });
+    });
+
+    const slider = backdrop.querySelector('#wp-opacity');
+    slider?.addEventListener('input', () => {
+      const val = Number(slider.value);
+      document.documentElement.style.setProperty('--wallpaper-opacity', String(val / 100));
+    });
+    slider?.addEventListener('change', async () => {
+      await store.updateSettings({ wallpaperOpacity: Number(slider.value) });
+      render();
+    });
+  }
+
+  render();
+}
+
+/* ---------------------------------------------------------
+   10. HOURLY OS / PHONE REMINDERS MODAL
+   --------------------------------------------------------- */
+function openRemindersModal() {
+  function render() {
+    const cfg = getNotifConfig();
+    const supported = notificationsSupported();
+    const perm = supported ? Notification.permission : 'unsupported';
+
+    const backdrop = openModalShell(`
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h2 class="modal-title">Hourly Reminders</h2>
+          <span class="pill-badge ${cfg.enabled && perm === 'granted' ? 'solid' : 'muted'}">
+            ${cfg.enabled && perm === 'granted' ? 'Active' : perm === 'denied' ? 'Blocked' : 'Off'}
+          </span>
+        </div>
+        <button class="btn-icon" data-close-modal aria-label="Close">${icon('x')}</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-banner" style="margin-bottom:14px;">
+          <strong>Outside-the-app notifications:</strong> Shows real system banners on your laptop or phone.
+          <br/>
+          <span class="card-caption">Honest limit: Because luma is 100% offline with zero server, live background notifications run whenever your browser/PWA is open or waking. For <strong>guaranteed every-hour alarms on iPhone/Android even when closed</strong>, use the 1-click Calendar Alarms button below!</span>
+        </div>
+
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface-soft);border:1px solid var(--border-subtle);border-radius:12px;margin-bottom:14px;cursor:pointer;">
+          <div>
+            <strong style="font-size:13.5px;display:block;">Enable automatic reminders</strong>
+            <span class="card-caption">Sends a gentle OS banner every ${cfg.intervalMinutes} min</span>
+          </div>
+          <input type="checkbox" id="rem-enabled" ${cfg.enabled ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--accent);" />
+        </label>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rem-interval">Repeat every</label>
+            <select id="rem-interval" class="select">
+              <option value="30" ${Number(cfg.intervalMinutes) === 30 ? 'selected' : ''}>30 minutes</option>
+              <option value="60" ${Number(cfg.intervalMinutes) === 60 ? 'selected' : ''}>1 hour</option>
+              <option value="120" ${Number(cfg.intervalMinutes) === 120 ? 'selected' : ''}>2 hours</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Active hours</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input id="rem-start" class="input" type="number" min="0" max="23" value="${cfg.quietEnd}" title="Start hour (0-23)" />
+              <span class="card-caption">to</span>
+              <input id="rem-end" class="input" type="number" min="0" max="23" value="${cfg.quietStart}" title="End hour (0-23)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rem-msg">Notification message</label>
+          <input id="rem-msg" class="input" type="text" value="${escapeHTML(cfg.message)}" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="btn btn-soft btn-sm" id="rem-test">${icon('bell')} Send Test Notification</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="rem-ics">${icon('calendar')} Phone Alarms (.ics)</button>
+        </div>
+
+        ${perm === 'denied' ? `<p class="card-caption" style="color:var(--danger-ink);margin-top:10px;">Notifications are blocked in your browser settings. Allow notifications for this site to receive banners.</p>` : ''}
+        <div class="divider"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span class="card-caption">All progress saves automatically on this device.</span>
+          <button type="button" class="add-inline-btn" id="rem-open-backup">Backup / Export JSON</button>
+        </div>
+      </div>
+      <div class="modal-foot end">
+        <button type="button" class="btn btn-secondary" data-close-modal>Close</button>
+        <button type="button" class="btn btn-primary" id="rem-save">Save reminders</button>
+      </div>
+    `);
+
+    backdrop.querySelector('#rem-test')?.addEventListener('click', async () => {
+      const p = await requestNotificationPermission();
+      if (p !== 'granted') {
+        showToast('Please allow browser notifications first');
+        render();
+        return;
+      }
+      const ok = await showNativeNotification('luma 🧿', backdrop.querySelector('#rem-msg').value || 'Hourly check-in works!');
+      showToast(ok ? 'Test notification sent!' : 'Notification unavailable in this context');
+      render();
+    });
+
+    backdrop.querySelector('#rem-ics')?.addEventListener('click', () => {
+      downloadHourlyCalendarICS();
+      showToast('Downloaded hourly phone alarms (.ics)');
+    });
+
+    backdrop.querySelector('#rem-open-backup')?.addEventListener('click', () => {
+      openBackupSettingsModal('backup');
+    });
+
+    backdrop.querySelector('#rem-save')?.addEventListener('click', async () => {
+      const wantOn = backdrop.querySelector('#rem-enabled').checked;
+      if (wantOn) {
+        const p = await requestNotificationPermission();
+        if (p !== 'granted') {
+          showToast('Permission needed for outside-app alerts');
+        }
+      }
+      await saveNotifConfig({
+        enabled: wantOn,
+        intervalMinutes: Number(backdrop.querySelector('#rem-interval').value) || 60,
+        quietEnd: Math.max(0, Math.min(23, Number(backdrop.querySelector('#rem-start').value) || 8)),
+        quietStart: Math.max(0, Math.min(23, Number(backdrop.querySelector('#rem-end').value) || 22)),
+        message: backdrop.querySelector('#rem-msg').value.trim() || 'Check in with luma ✨',
+      });
+      closeModal();
+      showToast(wantOn ? 'Hourly reminders enabled 🔔' : 'Reminders paused');
+    });
+  }
+
+  render();
+}
+
 
 /* ===== js/views/dashboard.js ===== */
 /* =========================================================
-   PROJECT 2027 — MAIN DASHBOARD VIEW
-   Exact visual layout match to Frames 00:00, 00:01, 00:02, 00:12, 00:13
+   LUMA — MINIMALIST 2027 DASHBOARD
+   Airy, calm, uncluttered · Frosted glass over cartoon themes
    ========================================================= */
 
 
 
 
 
+
+
 function renderDashboard(container) {
-  const t = todayISO();
+  const ref = store.selectedDate || defaultStartISO();
   const v = store.vision;
   const nums = store.getYearNumbers();
-  const weekTasks = store.getTasksThisWeek(t);
-  const weekHabits = store.getHabitsThisWeek(t);
+  const weekTasks = store.getTasksThisWeek(ref);
+  const weekHabits = store.getHabitsThisWeek(ref);
   const balance = store.getLifeBalance();
-  const energyStats = store.getEnergyStats(t);
+  const energyStats = store.getEnergyStats(ref);
   const overdueCount = store.getOverdueTasks().length;
-  const last7 = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6));
+  const dayTasks = store.getTasksForDate(ref);
 
-  const habitGroupsHTML = HABIT_CATEGORIES.map(cat => {
-    const list = store.habits.filter(h => h.category === cat);
-    if (!list.length) return '';
-    return `
-      <div class="habit-cat-block">
-        <div class="habit-cat-title">
-          <span>${escapeHTML(cat)}</span>
-        </div>
-        ${list.map(h => {
-          const doneToday = store.isHabitDone(h, t);
-          const curVal = store.getHabitValue(h.id, t);
-          const dots = last7.map(iso => {
-            const val = store.getHabitValue(h.id, iso);
-            const cls = val >= (h.target || 1) ? 'on' : val > 0 ? 'partial' : '';
-            return `<span class="mini-dot ${cls}" title="${iso}: ${val}/${h.target}"></span>`;
-          }).join('');
-          return `
-            <div class="habit-mini-row ${doneToday ? 'done' : ''}">
-              <div class="habit-mini-left">
-                <button class="check-circle sm ${doneToday ? 'checked' : ''}" data-toggle-habit="${h.id}" aria-label="Toggle ${escapeHTML(h.name)}">${icon('check')}</button>
-                <span class="habit-mini-name">${escapeHTML(h.name)}${h.target > 1 ? ` <span class="card-caption">(${curVal}/${h.target})</span>` : ''}</span>
-              </div>
-              <div class="mini-dots">${dots}</div>
-            </div>`;
-        }).join('')}
-      </div>`;
-  }).join('');
+  // Calm right panel: Today's habits (or clean empty state with 1-tap starter chips!)
+  const habitsBodyHTML = store.habits.length ? `
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      ${store.habits.slice(0, 7).map(h => {
+        const done = store.isHabitDone(h, ref);
+        const val = store.getHabitValue(h.id, ref);
+        return `
+          <div class="habit-mini-row ${done ? 'done' : ''}" style="padding:8px 10px;background:var(--surface-soft);border:1px solid var(--border-subtle);border-radius:12px;">
+            <div class="habit-mini-left">
+              <button class="check-circle sm ${done ? 'checked' : ''}" data-toggle-habit="${h.id}" aria-label="Toggle ${escapeHTML(h.name)}">${icon('check')}</button>
+              <span class="habit-mini-name">${escapeHTML(h.name)}</span>
+            </div>
+            <span class="card-caption tabular">${h.target > 1 ? `${val}/${h.target}` : (done ? 'done' : '')}</span>
+          </div>`;
+      }).join('')}
+      ${store.habits.length > 7 ? `<button class="add-inline-btn" data-nav="habits" style="align-self:flex-start;margin-top:4px;">View all ${store.habits.length} habits →</button>` : ''}
+    </div>` : `
+    <div class="empty-state" style="padding:18px 8px;">
+      <strong>Start gentle</strong>
+      Add your first habit, or tap a quick starter:
+      <div class="starter-chips">
+        ${STARTER_HABIT_TEMPLATES.map((tpl, i) => `
+          <button type="button" class="starter-chip" data-starter-idx="${i}">
+            ${icon(tpl.icon)} ${escapeHTML(tpl.name)}
+          </button>`).join('')}
+      </div>
+    </div>`;
+
+  // Compact Today's tasks list inside same right stack (at most 4 clean rows)
+  const tasksPreviewHTML = dayTasks.length ? `
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      ${dayTasks.slice(0, 4).map(tk => `
+        <div class="habit-mini-row ${tk.completed ? 'done' : ''}" style="padding:8px 10px;background:var(--surface-soft);border:1px solid var(--border-subtle);border-radius:12px;">
+          <div class="habit-mini-left">
+            <button class="check-circle sm ${tk.completed ? 'checked' : ''}" data-toggle-task="${tk.id}" aria-label="Toggle ${escapeHTML(tk.title)}">${icon('check')}</button>
+            <span class="habit-mini-name" style="${tk.completed ? 'text-decoration:line-through;opacity:.65;' : ''}">${escapeHTML(tk.title)}</span>
+          </div>
+          ${tk.timeLabel ? `<span class="card-caption">${escapeHTML(tk.timeLabel)}</span>` : ''}
+        </div>`).join('')}
+      ${dayTasks.length > 4 ? `<button class="add-inline-btn" data-nav="today" style="align-self:flex-start;">View all ${dayTasks.length} tasks →</button>` : ''}
+    </div>` : `
+    <div class="empty-state" style="padding:14px 8px;">
+      No tasks for ${escapeHTML(formatShortDate(ref))} yet.
+      <div style="margin-top:8px;">
+        <button class="btn btn-soft btn-sm" id="dash-add-task">${icon('plus')} Add task</button>
+      </div>
+    </div>`;
 
   container.innerHTML = `
     <div class="dash-grid view-enter">
-      <!-- Row 1: Vision Card (Left) + 2027 in Numbers (Right) -->
+      <!-- Top Minimal Header: Vision + 4 Clean 2027 Numbers -->
       <div class="dash-top-row">
-        <section class="card card-hoverable vision-card" id="vision-card" role="button" tabindex="0" title="Click to edit your personal vision">
-          <div class="card-head" style="margin-bottom:2px;">
+        <section class="card card-hoverable vision-card" id="vision-card" role="button" tabindex="0" title="Click to edit your vision">
+          <div class="card-head" style="margin-bottom:8px;">
             <span class="micro-label">${escapeHTML(v.label)}</span>
             <span class="vision-edit-hint">${icon('edit')} Edit</span>
           </div>
-          <div class="vision-sub">${escapeHTML(v.subtitle)}</div>
           <h1 class="vision-quote">${escapeHTML(v.prefix)}<span class="highlight">${escapeHTML(v.highlight)}</span>${escapeHTML(v.suffix || '')}</h1>
+          ${cardDoodleHTML(store.settings.theme)}
         </section>
 
-        <section class="card numbers-card">
-          <div class="card-head" style="margin-bottom:9px;">
-            <span class="micro-label">${store.settings.year} IN NUMBERS</span>
-            <button class="btn-icon" id="edit-metrics-btn" style="width:24px;height:24px;" title="Edit manual trackers" aria-label="Edit annual trackers">${icon('edit')}</button>
+        <section class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;">
+          <div class="card-head" style="margin-bottom:10px;">
+            <span class="micro-label">${store.settings.year}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-icon" id="dash-mode-btn" style="width:26px;height:26px;" title="Toggle Light / Dark mode" aria-label="Toggle Light or Dark mode">${icon(store.settings.mode === 'dark' ? 'sun' : 'moon')}</button>
+              <button class="btn-icon" id="dash-theme-btn" style="width:26px;height:26px;" title="Choose theme & wallpaper" aria-label="Choose theme">${icon('palette')}</button>
+            </div>
           </div>
-          <div class="numbers-grid">
-            <button class="num-tile" data-nav="today" title="View tasks">
-              <span class="num-val">${nums.tasksDone.toLocaleString()}</span>
-              <span class="num-lbl">Tasks done</span>
-            </button>
-            <button class="num-tile" id="tile-projects" title="Edit projects count">
-              <span class="num-val">${nums.projectsCount}</span>
-              <span class="num-lbl">Projects</span>
-            </button>
-            <button class="num-tile" data-nav="energy" title="View tracked days">
-              <span class="num-val">${nums.trackedDays}</span>
-              <span class="num-lbl">Days tracked</span>
-            </button>
-            <button class="num-tile" data-nav="habits" title="View habits logged">
-              <span class="num-val">${nums.habitsLogged.toLocaleString()}</span>
-              <span class="num-lbl">Habits logged</span>
-            </button>
-            <button class="num-tile" id="tile-saved" title="Edit savings amount">
-              <span class="num-val">$${nums.savedAmount.toLocaleString()}</span>
-              <span class="num-lbl">Saved</span>
-            </button>
-            <button class="num-tile" id="tile-books" title="Edit books read">
-              <span class="num-val">${nums.booksRead}</span>
-              <span class="num-lbl">Books read</span>
-            </button>
-            <button class="num-tile" data-nav="calendar" title="Open calendar">
-              <span class="num-val">${nums.weeksLeft}</span>
-              <span class="num-lbl">Weeks left</span>
-            </button>
-            <button class="num-tile" id="tile-focus" title="Edit focus hours">
-              <span class="num-val">${nums.focusHours}</span>
-              <span class="num-lbl">Focus hrs</span>
-            </button>
+          <div class="numbers-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+            <button class="num-tile" data-nav="today"><span class="num-val">${nums.tasksDone}</span><span class="num-lbl">Tasks</span></button>
+            <button class="num-tile" data-nav="habits"><span class="num-val">${nums.habitsLogged}</span><span class="num-lbl">Habits</span></button>
+            <button class="num-tile" data-nav="energy"><span class="num-val">${nums.trackedDays}</span><span class="num-lbl">Days</span></button>
+            <button class="num-tile" data-nav="calendar"><span class="num-val">${nums.weeksLeft}</span><span class="num-lbl">Weeks left</span></button>
           </div>
         </section>
       </div>
 
-      <!-- Row 2: 3-Column Bento Grid -->
-      <div class="dash-body-row">
-        <!-- Left 2x2 Sub-Cards -->
-        <div class="dash-left-quad">
-          <!-- Tasks This Week -->
-          <section class="card card-hoverable" style="display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <div class="card-head">
-                <span class="micro-label">TASKS THIS WEEK</span>
-                ${overdueCount ? `<button class="pill-badge" id="dash-overdue-btn" title="Open unfinished tasks popup">${overdueCount} pending</button>` : `<span class="pill-badge muted">${weekTasks.pct}%</span>`}
+      <!-- Main Calm 2-Column Layout -->
+      <div class="dash-minimal-row">
+        <!-- Left: 2027 Life Balance Wheel + 3 Quiet Mini Charts -->
+        <div class="dash-side-stack">
+          <section class="card card-hoverable balance-card" style="padding:20px 22px 18px;">
+            <div class="card-head" style="align-items:flex-start;margin-bottom:4px;">
+              <div>
+                <h2 class="balance-title"><span class="yr">${store.settings.year}</span> Life Balance</h2>
+                <div class="balance-subtitle">${balance.avg ? `Average ${balance.avg}% across 5 areas` : 'Log tasks, habits, or goals to grow your wheel'}</div>
               </div>
-              <div class="card-metric-row">
-                <span class="metric-big tabular">${weekTasks.done}</span>
-                <span class="metric-unit">of ${weekTasks.total} done</span>
+              <button class="btn-icon" data-nav="balance" title="Open Life Balance">${icon('chevronRight')}</button>
+            </div>
+            <div class="balance-wheel-wrap" style="min-height:245px;">
+              ${renderLifeBalanceWheel(balance.areas, 270)}
+            </div>
+            <div class="balance-legend">
+              ${balance.areas.map(a => `
+                <button class="legend-pill" data-nav="balance">
+                  <span class="legend-dot" style="background:${a.color}"></span>
+                  <span>${escapeHTML(a.name)}</span>
+                  <strong class="tabular">${a.score}%</strong>
+                </button>`).join('')}
+            </div>
+          </section>
+
+          <div class="dash-mini-strip">
+            <section class="card card-hoverable" style="padding:14px 15px;cursor:pointer;" data-nav="today">
+              <div class="card-head" style="margin-bottom:6px;">
+                <span class="micro-label">Tasks</span>
+                ${overdueCount ? `<button class="pill-badge" id="dash-overdue-btn">${overdueCount}</button>` : `<span class="card-caption tabular">${weekTasks.done}/${weekTasks.total}</span>`}
               </div>
               ${renderWeeklyTasksChart(weekTasks.byDay)}
-            </div>
-            <div class="task-cats-row">
-              ${weekTasks.categories.slice(0, 3).map(c => `
-                <div class="task-cat-chip">
-                  <span class="task-cat-chip-name">${escapeHTML(c.name)}</span>
-                  <span class="task-cat-chip-val">${c.pct}%</span>
-                </div>`).join('')}
-            </div>
-          </section>
+            </section>
 
-          <!-- Habits This Week -->
-          <section class="card card-hoverable" style="display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;" data-nav="habits">
-            <div>
-              <div class="card-head">
-                <span class="micro-label">HABITS THIS WEEK</span>
-                <span class="pill-badge">${weekHabits.avg}%</span>
-              </div>
-              <div class="card-metric-row">
-                <span class="metric-big accent tabular">${weekHabits.avg}%</span>
-                <span class="metric-unit">avg consistency</span>
+            <section class="card card-hoverable" style="padding:14px 15px;cursor:pointer;" data-nav="habits">
+              <div class="card-head" style="margin-bottom:6px;">
+                <span class="micro-label">Habits</span>
+                <span class="card-caption tabular">${weekHabits.avg}%</span>
               </div>
               ${renderHabitsSparkline(weekHabits.byDay, weekHabits.avg)}
-            </div>
-            <div class="card-caption" style="margin-top:6px;">${store.habits.length} active rituals · Click to open grid</div>
-          </section>
+            </section>
 
-          <!-- Goals of the Year -->
-          <section class="card card-hoverable" style="display:flex;flex-direction:column;justify-content:space-between;">
-            <div class="card-head">
-              <span class="micro-label">GOALS OF THE YEAR</span>
-              <button class="btn-icon" style="width:22px;height:22px;" data-nav="goals" title="Manage goals">${icon('chevronRight')}</button>
-            </div>
-            <div class="mini-goals-grid">
-              ${store.goals.slice(0, 6).map(g => {
-                const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
-                return `
-                  <div class="mini-goal-item" data-edit-goal="${g.id}" title="${escapeHTML(g.title)}">
-                    <div class="mini-goal-top">
-                      <span class="mini-goal-name">${escapeHTML(g.label)}</span>
-                      <span class="mini-goal-pct">${pct}%</span>
-                    </div>
-                    <div class="thin-track"><div class="thin-fill" style="width:${pct}%"></div></div>
-                  </div>`;
-              }).join('')}
-            </div>
-          </section>
-
-          <!-- Energy -->
-          <section class="card card-hoverable" style="display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;" data-nav="energy">
-            <div>
-              <div class="card-head">
-                <span class="micro-label">ENERGY</span>
-                <span class="pill-badge muted">10 days</span>
-              </div>
-              <div class="card-metric-row">
-                <span class="metric-big accent tabular">${energyStats.avg}%</span>
-                <span class="metric-unit">average</span>
+            <section class="card card-hoverable" style="padding:14px 15px;cursor:pointer;" id="dash-energy-card">
+              <div class="card-head" style="margin-bottom:6px;">
+                <span class="micro-label">Energy</span>
+                <span class="card-caption tabular">${energyStats.avg}%</span>
               </div>
               ${renderEnergyMiniBars(energyStats.recent)}
-            </div>
-            <div class="card-caption" style="margin-top:6px;">Your average: <strong>${energyStats.avg}%</strong> · Best: ${escapeHTML(energyStats.bestDay)}</div>
-          </section>
+            </section>
+          </div>
         </div>
 
-        <!-- Centerpiece: 2027 Life Balance Wheel -->
-        <section class="card card-hoverable balance-card">
-          <div class="card-head" style="align-items:flex-start;margin-bottom:2px;">
-            <div>
-              <h2 class="balance-title"><span class="yr">${store.settings.year}</span> Life Balance</h2>
-              <div class="balance-subtitle">${balance.areas.length} areas · avg ${balance.avg}% · live score</div>
+        <!-- Right: Quiet Focus (Tasks + Habits for active day) -->
+        <div class="dash-side-stack">
+          <section class="card" style="padding:20px 22px;">
+            <div class="card-head" style="margin-bottom:12px;">
+              <span class="micro-label">PLAN · ${escapeHTML(formatShortDate(ref).toUpperCase())}</span>
+              <button class="btn-icon" style="width:26px;height:26px;" id="dash-add-task-icon" title="Add task">${icon('plus')}</button>
             </div>
-            <button class="btn-icon" data-nav="balance" title="Expand Life Balance view">${icon('chevronRight')}</button>
-          </div>
-          <div class="balance-wheel-wrap">
-            ${renderLifeBalanceWheel(balance.areas, 300)}
-          </div>
-          <div class="balance-legend">
-            ${balance.areas.map(a => `
-              <button class="legend-pill" data-nav="balance" title="${escapeHTML(a.name)}: ${a.score}%">
-                <span class="legend-dot" style="background:${a.color}"></span>
-                <span>${escapeHTML(a.name)}</span>
-                <strong class="tabular">${a.score}%</strong>
-              </button>`).join('')}
-          </div>
-        </section>
+            ${tasksPreviewHTML}
+          </section>
 
-        <!-- Right Column: All Habits -->
-        <section class="card dash-habits-card dash-habits-col">
-          <div class="card-head">
-            <span class="micro-label">ALL HABITS · <span style="color:var(--accent);">TODAY</span></span>
-            <button class="btn-icon" style="width:24px;height:24px;" data-nav="today" title="Open Today's Habits">${icon('chevronRight')}</button>
-          </div>
-          <div class="dash-habits-list-grid">
-            ${habitGroupsHTML}
-          </div>
-        </section>
+          <section class="card" style="padding:20px 22px;flex:1;">
+            <div class="card-head" style="margin-bottom:12px;">
+              <span class="micro-label">HABITS</span>
+              <button class="btn-icon" style="width:26px;height:26px;" id="dash-add-habit-icon" title="Add habit">${icon('plus')}</button>
+            </div>
+            ${habitsBodyHTML}
+            ${cardDoodleHTML(store.settings.theme)}
+          </section>
+        </div>
       </div>
     </div>
   `;
 
-  // Bind Interactions
   container.querySelector('#vision-card')?.addEventListener('click', () => openVisionModal());
-  container.querySelector('#vision-card')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVisionModal(); }
-  });
-  container.querySelector('#edit-metrics-btn')?.addEventListener('click', () => openMetricsModal());
-  ['#tile-projects', '#tile-saved', '#tile-books', '#tile-focus'].forEach(sel => {
-    container.querySelector(sel)?.addEventListener('click', () => openMetricsModal());
+  container.querySelector('#dash-mode-btn')?.addEventListener('click', () => store.toggleMode());
+  container.querySelector('#dash-theme-btn')?.addEventListener('click', () => openThemeModal());
+  container.querySelector('#dash-add-task')?.addEventListener('click', () => openTaskModal(null, { date: ref }));
+  container.querySelector('#dash-add-task-icon')?.addEventListener('click', () => openTaskModal(null, { date: ref }));
+  container.querySelector('#dash-add-habit-icon')?.addEventListener('click', () => openHabitModal());
+  container.querySelector('#dash-energy-card')?.addEventListener('click', () => {
+    if (store.energyLogs.length) store.setRoute('energy');
+    else openEnergyModal(ref);
   });
   container.querySelector('#dash-overdue-btn')?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -2807,23 +3354,26 @@ function renderDashboard(container) {
   });
   container.querySelectorAll('[data-nav]').forEach(el => {
     el.addEventListener('click', (e) => {
-      if (e.target.closest('[data-toggle-habit]') || e.target.closest('#dash-overdue-btn')) return;
+      if (e.target.closest('#dash-overdue-btn')) return;
       store.setRoute(el.dataset.nav);
     });
   });
-  container.querySelectorAll('[data-edit-goal]').forEach(el => {
-    el.addEventListener('click', () => {
-      const g = store.goals.find(x => x.id === el.dataset.editGoal);
-      if (g) openGoalModal(g);
+  container.querySelectorAll('[data-toggle-habit]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      await store.toggleHabit(btn.dataset.toggleHabit, ref);
     });
   });
-  container.querySelectorAll('[data-toggle-habit]').forEach(btn => {
-    btn.addEventListener('click', async (e) => {
-      e.stopPropagation();
-      const id = btn.dataset.toggleHabit;
-      await store.toggleHabit(id, t);
-      const h = store.habits.find(x => x.id === id);
-      if (h) showToast(store.isHabitDone(h, t) ? `${h.name} logged ✨` : `${h.name} reset for today`);
+  container.querySelectorAll('[data-toggle-task]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      await store.toggleTask(btn.dataset.toggleTask);
+    });
+  });
+  container.querySelectorAll('[data-starter-idx]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const tpl = STARTER_HABIT_TEMPLATES[Number(btn.dataset.starterIdx)];
+      if (!tpl) return;
+      await store.addHabit(tpl);
+      showToast(`Added "${tpl.name}"`);
     });
   });
   container.querySelectorAll('.wheel-wedge').forEach(w => {
@@ -2842,9 +3392,11 @@ function renderDashboard(container) {
 
 
 
+
 function renderTodayView(container) {
   const iso = store.selectedDate;
-  const isRealToday = iso === todayISO();
+  const startRef = defaultStartISO();
+  const isRealToday = iso === startRef;
   const activeSlot = isRealToday ? currentSlot() : null;
   const dayTasks = store.getTasksForDate(iso);
   const doneCount = dayTasks.filter(t => t.completed).length;
@@ -2900,7 +3452,7 @@ function renderTodayView(container) {
     return (a.order ?? 99) - (b.order ?? 99);
   });
 
-  const habitsListHTML = orderedHabits.map(h => {
+  const habitsListHTML = orderedHabits.length ? orderedHabits.map(h => {
     const val = store.getHabitValue(h.id, iso);
     const target = h.target || 1;
     const isDone = val >= target;
@@ -2940,7 +3492,17 @@ function renderTodayView(container) {
         </div>
         <button class="check-circle ${isDone ? 'checked' : ''}" data-toggle-habit="${h.id}" aria-label="Toggle ${escapeHTML(h.name)}">${icon('check')}</button>
       </div>`;
-  }).join('');
+  }).join('') : `
+    <div class="empty-state">
+      <strong>No habits yet</strong>
+      Add your own with <code>+</code> or tap a quick starter:
+      <div class="starter-chips">
+        ${STARTER_HABIT_TEMPLATES.map((tpl, i) => `
+          <button type="button" class="starter-chip" data-starter-idx="${i}">
+            ${icon(tpl.icon)} ${escapeHTML(tpl.name)}
+          </button>`).join('')}
+      </div>
+    </div>`;
 
   container.innerHTML = `
     <div class="today-split view-enter">
@@ -2953,6 +3515,10 @@ function renderTodayView(container) {
               <button class="btn-icon" style="width:24px;height:24px;" id="prev-day" aria-label="Previous day">${icon('chevronLeft')}</button>
               <span>${escapeHTML(formatShortDate(iso))}</span>
               <button class="btn-icon" style="width:24px;height:24px;" id="next-day" aria-label="Next day">${icon('chevronRight')}</button>
+              <span style="opacity:.4;margin:0 2px;">|</span>
+              <button class="btn-icon" style="width:24px;height:24px;" id="prev-year-day" aria-label="Previous year">${icon('chevronLeft')}</button>
+              <span class="tabular" style="font-weight:600;color:var(--ink-secondary);">${fromISO(iso).getFullYear()}</span>
+              <button class="btn-icon" style="width:24px;height:24px;" id="next-year-day" aria-label="Next year">${icon('chevronRight')}</button>
               ${!isRealToday ? `<button class="pill-badge" id="jump-today" style="margin-left:4px;">Back to today</button>` : ''}
             </div>
           </div>
@@ -2983,7 +3549,22 @@ function renderTodayView(container) {
   // Date navigation
   container.querySelector('#prev-day')?.addEventListener('click', () => store.setSelectedDate(addDays(iso, -1)));
   container.querySelector('#next-day')?.addEventListener('click', () => store.setSelectedDate(addDays(iso, 1)));
-  container.querySelector('#jump-today')?.addEventListener('click', () => store.setSelectedDate(todayISO()));
+  const shiftYear = (delta) => {
+    const d = fromISO(iso);
+    d.setFullYear(d.getFullYear() + delta);
+    store.setSelectedDate(toISO(d));
+  };
+  container.querySelector('#prev-year-day')?.addEventListener('click', () => shiftYear(-1));
+  container.querySelector('#next-year-day')?.addEventListener('click', () => shiftYear(1));
+  container.querySelector('#jump-today')?.addEventListener('click', () => store.setSelectedDate(defaultStartISO()));
+  container.querySelectorAll('[data-starter-idx]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const tpl = STARTER_HABIT_TEMPLATES[Number(btn.dataset.starterIdx)];
+      if (!tpl) return;
+      await store.addHabit(tpl);
+      showToast(`Added "${tpl.name}"`);
+    });
+  });
   container.querySelector('#open-carry-btn')?.addEventListener('click', () => openCarryOverPopup());
   container.querySelector('#add-task-top')?.addEventListener('click', () => openTaskModal(null, { date: iso, slot: activeSlot || 'morning' }));
   container.querySelector('#add-habit-top')?.addEventListener('click', () => openHabitModal());
@@ -3087,9 +3668,9 @@ function renderTodayView(container) {
 
 function renderHabitsView(container) {
   const range = store.habitsRange; // today | week | year
-  const t = todayISO();
+  const t = store.selectedDate || defaultStartISO();
   const weekDates = getWeekDates(t, store.settings.weekStartsOn);
-  const year = new Date().getFullYear();
+  const year = store.settings.year || 2027;
 
   const cardsHTML = HABIT_CATEGORIES.map(cat => {
     const list = store.habits.filter(h => h.category === cat);
@@ -3180,6 +3761,11 @@ function renderHabitsView(container) {
           <p class="view-subtitle">Click any day bar to log completion, or click a habit name to edit.</p>
         </div>
         <div class="view-actions">
+          <div class="segmented" aria-label="Switch year">
+            <button class="seg-btn" id="hab-prev-year" style="padding:5px 9px;" aria-label="Previous year">${icon('chevronLeft')}</button>
+            <span class="seg-btn active tabular" style="cursor:default;">${year}</span>
+            <button class="seg-btn" id="hab-next-year" style="padding:5px 9px;" aria-label="Next year">${icon('chevronRight')}</button>
+          </div>
           <div class="segmented" role="tablist" aria-label="Habits time range">
             <button class="seg-btn ${range === 'today' ? 'active' : ''}" data-range="today">Today</button>
             <button class="seg-btn ${range === 'week' ? 'active' : ''}" data-range="week">Week</button>
@@ -3193,6 +3779,12 @@ function renderHabitsView(container) {
     </div>
   `;
 
+  container.querySelector('#hab-prev-year')?.addEventListener('click', async () => {
+    await store.updateSettings({ year: (store.settings.year || new Date().getFullYear()) - 1 });
+  });
+  container.querySelector('#hab-next-year')?.addEventListener('click', async () => {
+    await store.updateSettings({ year: (store.settings.year || new Date().getFullYear()) + 1 });
+  });
   container.querySelectorAll('[data-range]').forEach(btn => {
     btn.addEventListener('click', () => {
       store.habitsRange = btn.dataset.range;
@@ -3345,7 +3937,7 @@ function renderEnergyView(container) {
     store.energyYear += 1;
     store.emit('energyYear');
   });
-  container.querySelector('#em-log-today')?.addEventListener('click', () => openEnergyModal(todayISO()));
+  container.querySelector('#em-log-today')?.addEventListener('click', () => openEnergyModal(defaultStartISO()));
   container.querySelectorAll('[data-energy-date]').forEach(cell => {
     cell.addEventListener('click', () => openEnergyModal(cell.dataset.energyDate));
   });
@@ -3374,7 +3966,7 @@ function renderBalanceView(container) {
   const year = store.calendarYear;
   const month = store.calendarMonth;
   const grid = getMonthGrid(year, month, store.settings.weekStartsOn);
-  const t = todayISO();
+  const t = defaultStartISO();
 
   const areaCards = balance.areas.map(a => `
     <div class="card card-hoverable" style="padding:14px 16px;">
@@ -3415,6 +4007,11 @@ function renderBalanceView(container) {
           <p class="view-subtitle">Calculated dynamically from your 30-day habits (45%), tasks (30%), and annual goals (25%).</p>
         </div>
         <div class="view-actions">
+          <div class="segmented" aria-label="Switch year">
+            <button class="seg-btn" id="bal-prev-year" style="padding:5px 9px;" aria-label="Previous year">${icon('chevronLeft')}</button>
+            <span class="seg-btn active tabular" style="cursor:default;">${year}</span>
+            <button class="seg-btn" id="bal-next-year" style="padding:5px 9px;" aria-label="Next year">${icon('chevronRight')}</button>
+          </div>
           <button class="btn btn-primary btn-sm" id="add-goal-bal">${icon('plus')} New goal</button>
         </div>
       </div>
@@ -3458,6 +4055,16 @@ function renderBalanceView(container) {
     </div>
   `;
 
+  container.querySelector('#bal-prev-year')?.addEventListener('click', () => {
+    store.calendarYear -= 1;
+    store.settings.year = store.calendarYear;
+    store.emit('calendar');
+  });
+  container.querySelector('#bal-next-year')?.addEventListener('click', () => {
+    store.calendarYear += 1;
+    store.settings.year = store.calendarYear;
+    store.emit('calendar');
+  });
   container.querySelector('#add-goal-bal')?.addEventListener('click', () => openGoalModal());
   container.querySelector('[data-nav-cal]')?.addEventListener('click', () => store.setRoute('calendar'));
   container.querySelectorAll('[data-jump-date]').forEach(btn => {
@@ -3481,7 +4088,7 @@ function renderCalendarView(container) {
   const year = store.calendarYear;
   const month = store.calendarMonth;
   const grid = getMonthGrid(year, month, store.settings.weekStartsOn);
-  const t = todayISO();
+  const t = defaultStartISO();
   const weekdays = store.settings.weekStartsOn === 1
     ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
     : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -3494,7 +4101,12 @@ function renderCalendarView(container) {
           <p class="view-subtitle">Select any day to plan tasks, check habits, or review past progress.</p>
         </div>
         <div class="view-actions">
-          <div class="segmented">
+          <div class="segmented" aria-label="Switch year">
+            <button class="seg-btn" id="cal-prev-year" style="padding:5px 9px;" aria-label="Previous year">${icon('chevronLeft')}</button>
+            <span class="seg-btn active tabular" style="cursor:default;">${year}</span>
+            <button class="seg-btn" id="cal-next-year" style="padding:5px 9px;" aria-label="Next year">${icon('chevronRight')}</button>
+          </div>
+          <div class="segmented" aria-label="Switch month">
             <button class="seg-btn" id="cal-prev" style="padding:5px 10px;" aria-label="Previous month">${icon('chevronLeft')}</button>
             <button class="seg-btn active" id="cal-today">Today</button>
             <button class="seg-btn" id="cal-next" style="padding:5px 10px;" aria-label="Next month">${icon('chevronRight')}</button>
@@ -3530,6 +4142,14 @@ function renderCalendarView(container) {
     </div>
   `;
 
+  container.querySelector('#cal-prev-year')?.addEventListener('click', () => {
+    store.calendarYear -= 1;
+    store.emit('calendar');
+  });
+  container.querySelector('#cal-next-year')?.addEventListener('click', () => {
+    store.calendarYear += 1;
+    store.emit('calendar');
+  });
   container.querySelector('#cal-prev')?.addEventListener('click', () => {
     if (store.calendarMonth === 0) { store.calendarMonth = 11; store.calendarYear -= 1; }
     else store.calendarMonth -= 1;
@@ -3598,7 +4218,7 @@ function renderGoalsView(container) {
       </div>
 
       <div class="goals-grid">
-        ${store.goals.map(g => {
+        ${store.goals.length ? store.goals.map(g => {
           const area = LIFE_AREAS.find(a => a.id === g.area) || LIFE_AREAS[0];
           const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
           return `
@@ -3621,7 +4241,11 @@ function renderGoalsView(container) {
                 </div>
               </div>
             </section>`;
-        }).join('')}
+        }).join('') : `
+          <div class="card empty-state" style="grid-column:1 / -1;">
+            <strong>No 2027 goals yet</strong>
+            Tap <em>+ New goal</em> above to add your first intention.
+          </div>`}
       </div>
     </div>
   `;
@@ -3640,8 +4264,8 @@ function renderGoalsView(container) {
 
 /* ===== js/app.js ===== */
 /* =========================================================
-   PROJECT 2027 — MAIN APP BOOTSTRAP & ROUTER
-   100% offline-first SPA with Service Worker registration
+   LUMA — MAIN APP BOOTSTRAP, ROUTER & THEME SHORTCUTS
+   100% offline-first · Fresh 2027 start · Light/Dark + Themes
    ========================================================= */
 
 
@@ -3654,14 +4278,15 @@ function renderGoalsView(container) {
 
 
 
+
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Dashboard', short: 'Home', icon: 'grid' },
-  { id: 'today', label: 'Today Planner', short: 'Today', icon: 'checkSquare' },
+  { id: 'dashboard', label: 'Home', short: 'Home', icon: 'grid' },
+  { id: 'today', label: 'Today', short: 'Today', icon: 'checkSquare' },
   { id: 'habits', label: 'Habits', short: 'Habits', icon: 'sparkles' },
   { id: 'balance', label: 'Life Balance', short: 'Balance', icon: 'pie' },
   { id: 'energy', label: 'Energy Map', short: 'Energy', icon: 'activity' },
   { id: 'calendar', label: 'Calendar', short: 'Calendar', icon: 'calendar' },
-  { id: 'goals', label: 'Vision & Goals', short: 'Goals', icon: 'target' },
+  { id: 'goals', label: 'Goals', short: 'Goals', icon: 'target' },
 ];
 
 const VIEW_RENDERERS = {
@@ -3676,6 +4301,7 @@ const VIEW_RENDERERS = {
 
 function renderNavigation() {
   const overdue = store.getOverdueTasks().length;
+  const isDark = store.settings.mode === 'dark';
   const sideNav = document.getElementById('sidebar-nav');
   const sideFoot = document.getElementById('sidebar-footer');
   const mobNav = document.getElementById('mobile-nav');
@@ -3690,25 +4316,24 @@ function renderNavigation() {
 
   if (sideFoot) {
     sideFoot.innerHTML = `
-      <button type="button" class="nav-btn" id="btn-nav-carry" data-tooltip="Unfinished Tasks (${overdue})" aria-label="Unfinished Tasks">
-        ${icon('inbox')}
-        ${overdue > 0 ? `<span class="nav-badge">${overdue}</span>` : ''}
+      <button type="button" class="nav-btn" id="btn-nav-mode" data-tooltip="${isDark ? 'Light Mode' : 'Dark Mode'}" aria-label="Toggle Light or Dark mode">
+        ${icon(isDark ? 'sun' : 'moon')}
       </button>
-      <button type="button" class="nav-btn" id="btn-nav-backup" data-tooltip="Backup & Data" aria-label="Backup and Restore">
-        ${icon('database')}
+      <button type="button" class="nav-btn" id="btn-nav-theme" data-tooltip="Themes & Wallpapers" aria-label="Themes and Wallpapers">
+        ${icon('palette')}
       </button>
-      <button type="button" class="nav-btn" id="btn-nav-settings" data-tooltip="Settings & Offline" aria-label="Settings">
-        ${icon('settings')}
+      <button type="button" class="nav-btn" id="btn-nav-bell" data-tooltip="Hourly Reminders" aria-label="Hourly Reminders">
+        ${icon('bell')}
       </button>`;
   }
 
   if (mobNav) {
     const mobileItems = [
-      NAV_ITEMS[0], // Home
-      NAV_ITEMS[1], // Today
-      NAV_ITEMS[2], // Habits
-      NAV_ITEMS[4], // Energy
-      { id: '__menu', label: 'More', short: 'Data', icon: 'database' },
+      NAV_ITEMS[0],
+      NAV_ITEMS[1],
+      NAV_ITEMS[2],
+      { id: '__themes', label: 'Themes', short: 'Themes', icon: 'palette' },
+      { id: '__bell', label: 'Remind', short: 'Remind', icon: 'bell' },
     ];
     mobNav.innerHTML = mobileItems.map(item => `
       <button type="button" class="mobile-nav-btn ${store.route === item.id ? 'active' : ''}" data-route="${item.id}" aria-label="${item.label}">
@@ -3720,17 +4345,16 @@ function renderNavigation() {
   document.querySelectorAll('[data-route]').forEach(btn => {
     btn.addEventListener('click', () => {
       const r = btn.dataset.route;
-      if (r === '__menu') {
-        openBackupSettingsModal('backup');
-        return;
-      }
+      if (r === '__themes') { openThemeModal(); return; }
+      if (r === '__bell') { openRemindersModal(); return; }
       store.setRoute(r);
       window.location.hash = `#/${r}`;
     });
   });
-  document.getElementById('btn-nav-carry')?.addEventListener('click', () => openCarryOverPopup());
-  document.getElementById('btn-nav-backup')?.addEventListener('click', () => openBackupSettingsModal('backup'));
-  document.getElementById('btn-nav-settings')?.addEventListener('click', () => openBackupSettingsModal('settings'));
+
+  document.getElementById('btn-nav-mode')?.addEventListener('click', () => store.toggleMode());
+  document.getElementById('btn-nav-theme')?.addEventListener('click', () => openThemeModal());
+  document.getElementById('btn-nav-bell')?.addEventListener('click', () => openRemindersModal());
 }
 
 function renderApp() {
@@ -3745,22 +4369,18 @@ function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      /* Service worker registration skipped on unsupported context */
-    });
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
 
 async function boot() {
   bindChartTooltips();
 
-  // Brand icon returns home
   document.getElementById('brand-btn')?.addEventListener('click', () => {
     store.setRoute('dashboard');
     window.location.hash = '#/dashboard';
   });
 
-  // Restore hash route
   const initialHash = location.hash.replace(/^#\/?/, '').trim();
   if (initialHash && VIEW_RENDERERS[initialHash]) {
     store.route = initialHash;
@@ -3772,7 +4392,6 @@ async function boot() {
     }
   });
 
-  // Keyboard shortcuts (1-7 switch views cleanly)
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea, select')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -3782,28 +4401,36 @@ async function boot() {
     }
   });
 
-  // Online/offline live toast
-  window.addEventListener('offline', () => showToast('You are offline — everything continues locally'));
+  window.addEventListener('offline', () => showToast('Offline — saved locally on this device'));
   window.addEventListener('online', () => renderNavigation());
 
   store.subscribe(() => renderApp());
   try {
     await store.init();
   } catch (err) {
-    console.error('Project 2027 init error:', err);
+    console.error('luma init error:', err);
     const main = document.getElementById('main-content');
     if (main) {
-      main.innerHTML = `<div class="card" style="max-width:520px;margin:60px auto;text-align:center;">
-        <h2 class="modal-title" style="margin-bottom:8px;">Could not load local database</h2>
+      main.innerHTML = `<div class="card" style="max-width:480px;margin:60px auto;text-align:center;">
+        <h2 class="modal-title" style="margin-bottom:8px;">Could not load local storage</h2>
         <p class="card-caption">${String(err && err.message ? err.message : err)}</p>
       </div>`;
     }
     return;
   }
   registerServiceWorker();
+  requestPersistentStorage();
+  bindReminderLifecycle();
 
-  // Optional auto-open unfinished tasks carry-over popup if enabled in Settings
-  if (location.hash === '#/carry' || (store.settings.autoOpenCarryOver && store.getOverdueTasks().length > 0)) {
+  if (initialHash === 'themes') {
+    setTimeout(() => openThemeModal(), 160);
+  } else if (initialHash === 'reminders') {
+    setTimeout(() => openRemindersModal(), 160);
+  } else if (initialHash === 'dark') {
+    await store.toggleMode();
+  } else if (initialHash === 'matcha') {
+    await store.selectTheme('matcha');
+  } else if (initialHash === 'carry' || (store.settings.autoOpenCarryOver && store.getOverdueTasks().length > 0)) {
     setTimeout(() => openCarryOverPopup(), 180);
   }
 }
