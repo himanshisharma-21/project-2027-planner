@@ -96,11 +96,11 @@ export function renderLifeBalanceWheel(areas, size = 300) {
 
     return `
       <g class="wheel-wedge" data-area="${a.id}" data-tip="${escapeHTML(tipHTML)}">
-        <path d="${bgPath}" fill="${a.colorA}" fill-opacity="0.22" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-        <path d="${valPath}" fill="url(#wheelGrad_${a.id})" stroke="rgba(255,255,255,0.9)" stroke-width="1.6"/>
+        <path d="${bgPath}" fill="${a.colorA}" fill-opacity="0.22" stroke="var(--surface-strong)" stroke-width="1.2"/>
+        <path d="${valPath}" fill="url(#wheelGrad_${a.id})" stroke="var(--surface-strong)" stroke-width="1.6"/>
         <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle"
-              font-size="13.5" font-weight="700" fill="#2f1825"
-              style="paint-order:stroke;stroke:rgba(255,252,253,0.72);stroke-width:3.5px;stroke-linejoin:round;font-variant-numeric:tabular-nums;">
+              font-size="13.5" font-weight="700" fill="var(--ink)"
+              style="paint-order:stroke;stroke:var(--wheel-label-stroke);stroke-width:3.5px;stroke-linejoin:round;font-variant-numeric:tabular-nums;">
           ${a.score}%
         </text>
       </g>`;
@@ -124,8 +124,8 @@ export function renderLifeBalanceWheel(areas, size = 300) {
         ${guides}
         ${wedges}
       </g>
-      <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="rgba(255,252,253,0.94)" stroke="rgba(232,192,212,0.55)" stroke-width="1.5"/>
-      <circle cx="${cx}" cy="${cy}" r="5" fill="#d4316f" opacity="0.24"/>
+      <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="var(--wheel-center)" stroke="var(--border)" stroke-width="1.4"/>
+      <circle cx="${cx}" cy="${cy}" r="5" fill="var(--accent)" opacity="0.32"/>
     </svg>`;
 }
 
@@ -146,13 +146,13 @@ export function renderWeeklyTasksChart(byDay) {
     const x = cx - barW / 2;
     const pct = d.total ? Math.round((d.done / d.total) * 100) : 0;
     const bh = d.total ? Math.max(6, (pct / 100) * maxBarH) : 4;
-    const fill = pct >= 80 ? '#d4316f' : pct >= 40 ? '#e678a3' : d.total ? '#f0b6cc' : 'rgba(226,186,206,0.32)';
+    const fill = pct >= 80 ? 'var(--accent)' : pct >= 40 ? 'var(--accent-mid)' : d.total ? 'var(--accent-soft)' : 'var(--energy-0)';
     const tip = `<strong>${d.fullLabel}</strong><br/>${d.done} of ${d.total} tasks (${pct}%)`;
     return `
       <g class="chart-hover" data-tip="${escapeHTML(tip)}">
-        <rect x="${x.toFixed(1)}" y="${(baseY - maxBarH).toFixed(1)}" width="${barW.toFixed(1)}" height="${maxBarH}" rx="${(barW / 2).toFixed(1)}" fill="rgba(234,204,219,0.25)"/>
+        <rect x="${x.toFixed(1)}" y="${(baseY - maxBarH).toFixed(1)}" width="${barW.toFixed(1)}" height="${maxBarH}" rx="${(barW / 2).toFixed(1)}" fill="var(--surface-muted)"/>
         <rect x="${x.toFixed(1)}" y="${(baseY - bh).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(barW / 2).toFixed(1)}" fill="${fill}"/>
-        <text x="${cx.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="9" font-weight="600" fill="#a27d90">${d.label}</text>
+        <text x="${cx.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink-subtle)">${d.label}</text>
       </g>`;
   }).join('');
 
@@ -196,8 +196,8 @@ export function renderHabitsSparkline(byDay, avg) {
     return `
       <g class="chart-hover" data-tip="${escapeHTML(tip)}">
         <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="transparent"/>
-        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="#fffafd" stroke="#d4316f" stroke-width="1.8"/>
-        <text x="${p.x.toFixed(1)}" y="${h - 3}" text-anchor="middle" font-size="9" font-weight="600" fill="#a27d90">${p.label}</text>
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="var(--wheel-center)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="${p.x.toFixed(1)}" y="${h - 3}" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink-subtle)">${p.label}</text>
       </g>`;
   }).join('');
 
@@ -205,13 +205,13 @@ export function renderHabitsSparkline(byDay, avg) {
     <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Habits consistency sparkline">
       <defs>
         <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e3568d" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#f7dce8" stop-opacity="0.03"/>
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"/>
         </linearGradient>
       </defs>
-      <line x1="${padX}" y1="${avgY.toFixed(1)}" x2="${w - padX}" y2="${avgY.toFixed(1)}" stroke="rgba(212,49,111,0.28)" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="${padX}" y1="${avgY.toFixed(1)}" x2="${w - padX}" y2="${avgY.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3"/>
       <path d="${area}" fill="url(#sparkFill)"/>
-      <path d="${line}" fill="none" stroke="#d4316f" stroke-width="2" stroke-linecap="round"/>
+      <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
       ${dots}
     </svg>`;
 }
@@ -232,17 +232,17 @@ export function renderEnergyMiniBars(recent) {
     const cx = padX + colW * i + colW / 2;
     const x = cx - barW / 2;
     const bh = d.level ? Math.max(7, (d.level / 5) * maxBarH) : 4;
-    const fill = d.level >= 5 ? '#c62463'
-      : d.level === 4 ? '#d94881'
-      : d.level === 3 ? '#e678a3'
-      : d.level === 2 ? '#efa4c1'
-      : d.level === 1 ? '#f4c8da'
-      : 'rgba(226,186,206,0.32)';
+    const fill = d.level >= 5 ? 'var(--energy-5)'
+      : d.level === 4 ? 'var(--energy-4)'
+      : d.level === 3 ? 'var(--energy-3)'
+      : d.level === 2 ? 'var(--energy-2)'
+      : d.level === 1 ? 'var(--energy-1)'
+      : 'var(--energy-0)';
     const tip = `<strong>${d.fullLabel} · ${d.iso.slice(5)}</strong><br/>Energy: ${d.level ? `${d.pct}% (${d.level}/5)` : 'Not logged'}${d.note ? `<br/><em>${escapeHTML(d.note)}</em>` : ''}`;
     return `
       <g class="chart-hover" data-tip="${escapeHTML(tip)}">
         <rect x="${x.toFixed(1)}" y="${(baseY - bh).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}"/>
-        <text x="${cx.toFixed(1)}" y="${h - 2}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#a27d90">${d.label}</text>
+        <text x="${cx.toFixed(1)}" y="${h - 2}" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--ink-subtle)">${d.label}</text>
       </g>`;
   }).join('');
 
