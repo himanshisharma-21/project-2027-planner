@@ -1,5 +1,5 @@
 /* =========================================================
-   PROJECT 2027 — APP SHELL, SIDEBAR & BENTO GRIDS
+   LUMA — MINIMALIST APP SHELL, SIDEBAR & AIRY GRIDS
    ========================================================= */
 
 .app-shell {
@@ -7,9 +7,10 @@
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   min-height: 100vh;
   position: relative;
+  z-index: 1;
 }
 
-/* -------- Narrow Left Icon Rail -------- */
+/* -------- Minimal Left Icon Rail -------- */
 .sidebar {
   position: sticky;
   top: 0;
@@ -17,10 +18,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 14px 0 16px;
+  padding: 16px 0 18px;
   background: var(--surface-sidebar);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-right: 1px solid var(--border-subtle);
   z-index: 40;
 }
@@ -29,32 +30,23 @@
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: linear-gradient(145deg, #f8dce8 0%, #eac3d6 100%);
-  border: 1px solid rgba(212, 49, 111, 0.16);
+  background: var(--brand-grad);
+  border: 1px solid var(--border);
   display: grid;
   place-items: center;
-  margin-bottom: 18px;
-  box-shadow: 0 3px 10px -3px rgba(186, 86, 132, 0.25);
-  transition: transform var(--transition), box-shadow var(--transition);
+  margin-bottom: 22px;
+  box-shadow: 0 3px 10px -3px rgba(120, 70, 100, 0.2);
+  transition: transform var(--transition);
 }
 .brand-mark:hover {
-  transform: translateY(-1px) scale(1.04);
-  box-shadow: 0 6px 14px -4px rgba(212, 49, 111, 0.34);
+  transform: translateY(-1px) scale(1.05);
 }
 .brand-mark-inner {
-  width: 14px;
-  height: 14px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, #e74e88 0%, #c62a68 100%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-  position: relative;
-}
-.brand-mark-inner::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 2px;
-  background: radial-gradient(circle at 30% 30%, #fffafd 0%, rgba(255,250,253,0.45) 100%);
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .sidebar-nav,
@@ -62,7 +54,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   width: 100%;
 }
 .sidebar-nav {
@@ -82,49 +74,46 @@
 .nav-btn svg {
   width: 18px;
   height: 18px;
-  stroke-width: 1.8;
+  stroke-width: 1.75;
 }
 .nav-btn:hover {
   color: var(--accent);
   background: var(--accent-softer);
 }
 .nav-btn.active {
-  background: linear-gradient(145deg, #e03e7c 0%, #c92867 100%);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--ink-on-accent);
   box-shadow: var(--shadow-pill);
 }
 .nav-btn .nav-badge {
   position: absolute;
-  top: 3px;
-  right: 3px;
+  top: 2px;
+  right: 2px;
   min-width: 14px;
   height: 14px;
   padding: 0 3px;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--ink-on-accent);
   font-size: 9px;
   font-weight: 700;
   display: grid;
   place-items: center;
-  border: 1.5px solid #fffafd;
   line-height: 1;
 }
 .nav-btn.active .nav-badge {
-  background: #fffafd;
+  background: var(--modal-bg);
   color: var(--accent);
-  border-color: var(--accent);
 }
 
-/* Hover Label Tooltip on Rail */
 .nav-btn::after {
   content: attr(data-tooltip);
   position: absolute;
   left: calc(100% + 10px);
   top: 50%;
   transform: translateY(-50%) translateX(-4px);
-  background: #3c1f2e;
-  color: #fffafd;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
   font-size: 11.5px;
   font-weight: 500;
   padding: 5px 10px;
@@ -133,7 +122,7 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 140ms ease, transform 140ms ease;
-  box-shadow: 0 6px 16px rgba(60, 31, 46, 0.24);
+  box-shadow: var(--shadow-tooltip);
   z-index: 80;
 }
 .nav-btn:hover::after {
@@ -141,17 +130,17 @@
   transform: translateY(-50%) translateX(0);
 }
 
-/* -------- Main Content Container -------- */
+/* -------- Main Viewport -------- */
 .main-content {
-  padding: 16px 20px 22px;
-  max-width: 1520px;
+  padding: 22px 26px 28px;
+  max-width: 1380px;
   width: 100%;
   margin: 0 auto;
   min-width: 0;
 }
 
 .view-enter {
-  animation: viewFadeUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: viewFadeUp 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes viewFadeUp {
   from { opacity: 0; transform: translateY(6px); }
@@ -169,18 +158,18 @@
   font-size: 13px;
 }
 .loading-dot {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 999px;
   background: var(--accent);
   animation: pulseDot 1s ease-in-out infinite alternate;
 }
 @keyframes pulseDot {
-  from { transform: scale(0.8); opacity: 0.55; }
-  to { transform: scale(1.25); opacity: 1; }
+  from { transform: scale(0.8); opacity: 0.5; }
+  to { transform: scale(1.2); opacity: 1; }
 }
 
-/* -------- Dashboard Bento Grid (Exact Video Match) -------- */
+/* -------- Minimal Dashboard Layout (Airy & Uncluttered) -------- */
 .dash-grid {
   display: flex;
   flex-direction: column;
@@ -189,34 +178,39 @@
 
 .dash-top-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.72fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
   gap: var(--gap);
   align-items: stretch;
 }
 
-.dash-body-row {
+.dash-minimal-row {
   display: grid;
-  grid-template-columns: minmax(320px, 1.08fr) minmax(320px, 1.18fr) minmax(250px, 0.86fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.95fr);
   gap: var(--gap);
   align-items: stretch;
 }
 
-.dash-left-quad {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto auto;
+.dash-side-stack {
+  display: flex;
+  flex-direction: column;
   gap: var(--gap);
 }
 
-/* -------- Today Split View (Exact Video Match) -------- */
+.dash-mini-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-sm);
+}
+
+/* -------- Today Split View -------- */
 .today-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(320px, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr);
   gap: var(--gap);
   align-items: start;
 }
 
-/* -------- Habits 2x2 Category Grid (Exact Video Match) -------- */
+/* -------- Habits 2x2 Category Grid -------- */
 .habits-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -224,25 +218,25 @@
   align-items: stretch;
 }
 
-/* -------- Energy Map + Annual Results Stack -------- */
+/* -------- Energy Stack -------- */
 .energy-stack {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
 }
 
-/* -------- Balance Expanded Layout -------- */
+/* -------- Balance Layout -------- */
 .balance-layout {
   display: grid;
-  grid-template-columns: minmax(340px, 1.05fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 1.25fr);
   gap: var(--gap);
   align-items: start;
 }
 
 .balance-areas-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--gap-sm);
 }
 
 /* -------- Goals Layout -------- */
@@ -258,7 +252,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
 }
 .view-title {
@@ -274,7 +268,7 @@
   color: var(--accent);
 }
 .view-subtitle {
-  margin: 4px 0 0;
+  margin: 5px 0 0;
   font-size: 12.5px;
   color: var(--ink-muted);
 }
@@ -293,13 +287,14 @@
   right: 10px;
   bottom: max(10px, env(safe-area-inset-bottom));
   height: var(--mobile-nav-h);
+  max-width: calc(100vw - 20px);
   padding: 6px 8px;
   border-radius: 20px;
-  background: rgba(255, 250, 252, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: var(--surface-strong);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--border);
-  box-shadow: 0 12px 32px -8px rgba(120, 46, 82, 0.25);
+  box-shadow: var(--shadow-modal);
   z-index: 50;
   align-items: center;
   justify-content: space-around;
@@ -317,8 +312,6 @@
   color: var(--ink-muted);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  position: relative;
   transition: color var(--transition), background var(--transition);
 }
 .mobile-nav-btn svg {
@@ -331,45 +324,27 @@
 }
 
 /* -------- Responsive Breakpoints -------- */
-@media (max-width: 1180px) {
-  .dash-body-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .dash-habits-col {
-    grid-column: 1 / -1;
-  }
-  .dash-habits-list-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+@media (max-width: 1080px) {
+  .dash-minimal-row,
+  .balance-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
   .goals-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .balance-layout {
-    grid-template-columns: 1fr;
-  }
 }
 
-@media (max-width: 1024px) {
-  .dash-top-row {
-    grid-template-columns: 1fr;
-  }
-  .dash-body-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .today-split {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 960px) {
+  .dash-top-row,
+  .today-split,
   .habits-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 720px) {
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
-    overflow-x: hidden;
   }
   .sidebar {
     display: none;
@@ -379,24 +354,15 @@
   }
   .main-content {
     padding: 14px 12px calc(var(--mobile-nav-h) + 28px);
-    overflow-x: hidden;
   }
-  .dash-top-row,
-  .dash-body-row,
-  .dash-left-quad,
-  .dash-habits-list-grid,
-  .goals-grid,
-  .today-split,
-  .habits-grid,
-  .balance-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .numbers-grid {
+  .dash-mini-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .vision-quote {
-    font-size: 20px;
-    line-height: 1.32;
+  .dash-mini-strip > :last-child {
+    grid-column: 1 / -1;
+  }
+  .goals-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .view-title {
     font-size: 25px;
