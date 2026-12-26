@@ -6,7 +6,7 @@
 import { store, HABIT_CATEGORIES } from '../state.js';
 import { icon } from '../icons.js';
 import {
-  todayISO,
+  defaultStartISO,
   getWeekDates,
   WEEKDAYS_SHORT,
   MONTHS_SHORT,
@@ -17,9 +17,9 @@ import { openHabitModal, showToast } from './modals.js';
 
 export function renderHabitsView(container) {
   const range = store.habitsRange; // today | week | year
-  const t = todayISO();
+  const t = store.selectedDate || defaultStartISO();
   const weekDates = getWeekDates(t, store.settings.weekStartsOn);
-  const year = new Date().getFullYear();
+  const year = store.settings.year || 2027;
 
   const cardsHTML = HABIT_CATEGORIES.map(cat => {
     const list = store.habits.filter(h => h.category === cat);
@@ -110,6 +110,11 @@ export function renderHabitsView(container) {
           <p class="view-subtitle">Click any day bar to log completion, or click a habit name to edit.</p>
         </div>
         <div class="view-actions">
+          <div class="segmented" aria-label="Switch year">
+            <button class="seg-btn" id="hab-prev-year" style="padding:5px 9px;" aria-label="Previous year">${icon('chevronLeft')}</button>
+            <span class="seg-btn active tabular" style="cursor:default;">${year}</span>
+            <button class="seg-btn" id="hab-next-year" style="padding:5px 9px;" aria-label="Next year">${icon('chevronRight')}</button>
+          </div>
           <div class="segmented" role="tablist" aria-label="Habits time range">
             <button class="seg-btn ${range === 'today' ? 'active' : ''}" data-range="today">Today</button>
             <button class="seg-btn ${range === 'week' ? 'active' : ''}" data-range="week">Week</button>
@@ -123,6 +128,12 @@ export function renderHabitsView(container) {
     </div>
   `;
 
+  container.querySelector('#hab-prev-year')?.addEventListener('click', async () => {
+    await store.updateSettings({ year: (store.settings.year || new Date().getFullYear()) - 1 });
+  });
+  container.querySelector('#hab-next-year')?.addEventListener('click', async () => {
+    await store.updateSettings({ year: (store.settings.year || new Date().getFullYear()) + 1 });
+  });
   container.querySelectorAll('[data-range]').forEach(btn => {
     btn.addEventListener('click', () => {
       store.habitsRange = btn.dataset.range;
