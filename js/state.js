@@ -1,13 +1,14 @@
 /* =========================================================
-   PROJECT 2027 — REACTIVE STATE & DYNAMIC ANALYTICS
-   Every chart, percentage, streak & counter is computed live
-   from actual IndexedDB records — zero hardcoded display stats.
+   LUMA — REACTIVE STATE, THEMES & DYNAMIC 2027 ANALYTICS
+   Fresh blank start · Zero hardcoded display statistics
    ========================================================= */
 
 import { db } from './db.js';
-import { createSeedData } from './seed.js';
+import { createBlankData, createDemoData } from './seed.js';
+import { renderThemeDoodleLayer } from './doodles.js';
 import {
   todayISO,
+  defaultStartISO,
   addDays,
   getWeekDates,
   MONTHS_SHORT,
@@ -26,44 +27,56 @@ export const LIFE_AREAS = [
 
 export const HABIT_CATEGORIES = ['Health', 'Mind', 'Money', 'Vitamins & supplements'];
 
+export const THEMES = [
+  { id: 'blush', name: 'Blush Clouds', wallpaper: 'blush-clouds.jpg', swatch: '#d4316f', desc: 'Sleepy moon & pink clouds', recommendedMode: 'light' },
+  { id: 'matcha', name: 'Matcha Cat', wallpaper: 'matcha-cat.jpg', swatch: '#4c8c64', desc: 'Cozy cat, tea & sage', recommendedMode: 'light' },
+  { id: 'lavender', name: 'Lavender Sky', wallpaper: 'lavender-sky.jpg', swatch: '#7a5bc7', desc: 'Sleepy cloud & gold stars', recommendedMode: 'light' },
+  { id: 'peach', name: 'Peach Picnic', wallpaper: 'peach-picnic.jpg', swatch: '#d86744', desc: 'Strawberries & warm cream', recommendedMode: 'light' },
+  { id: 'midnight', name: 'Midnight Kitty', wallpaper: 'midnight-kitty.jpg', swatch: '#eb78aa', desc: 'Starry dark night cat', recommendedMode: 'dark' },
+  { id: 'minimal', name: 'Pure Minimal', wallpaper: '', swatch: '#6a6274', desc: 'Clean solid canvas', recommendedMode: 'light' },
+];
+
 class Store {
   constructor() {
+    const now = new Date();
     this.route = 'dashboard';
     this.selectedDate = todayISO();
-    this.habitsRange = 'week'; // today | week | year
-    this.energyYear = new Date().getFullYear();
-    this.calendarYear = new Date().getFullYear();
-    this.calendarMonth = new Date().getMonth();
+    this.habitsRange = 'week';
+    this.energyYear = now.getFullYear();
+    this.calendarYear = now.getFullYear();
+    this.calendarMonth = now.getMonth();
     this.waveSeries = { energy: true, habits: true, tasks: true, balance: true };
 
     this.vision = {
-      label: 'PROJECT 2027 · VISION',
-      subtitle: 'Your one-year promise, always in sight',
+      label: `LUMA · ${now.getFullYear()}`,
+      subtitle: 'Click to edit your vision',
       prefix: 'My energy is precious, and ',
       highlight: 'I choose where it goes.',
       suffix: '',
     };
     this.settings = {
-      year: 2027,
+      year: now.getFullYear(),
       weekStartsOn: 1,
-      tint: 'blush',
+      theme: 'blush',
+      mode: 'light',
+      wallpaper: 'blush-clouds',
+      wallpaperOpacity: 96,
       autoOpenCarryOver: false,
       showCompletedTasks: true,
-      dailyEnergyTarget: 75,
     };
     this.metrics = {
       savedAmount: 0,
-      savedGoal: 12000,
+      savedGoal: 0,
       booksRead: 0,
-      booksGoal: 24,
+      booksGoal: 0,
       projectsCount: 0,
       focusHours: 0,
     };
 
     this.tasks = [];
     this.habits = [];
-    this.habitLogs = []; // [{ id: `${habitId}__${date}`, habitId, date, value }]
-    this.energyLogs = []; // [{ date, level: 1..5, note }]
+    this.habitLogs = [];
+    this.energyLogs = [];
     this.goals = [];
 
     this._habitLogMap = new Map();
@@ -95,10 +108,9 @@ class Store {
 
   async init() {
     await db.init();
-    const seeded = await db.getKV('seeded', false);
-    if (!seeded) {
-      const seed = createSeedData();
-      await db.importAll(seed);
+    const version = await db.getKV('schemaVersion', 0);
+    if (version < 3) {
+      await db.importAll(createBlankData());
     }
     await this.reloadFromDB();
     this._ready = true;
@@ -125,12 +137,65 @@ class Store {
     this.habitLogs = habitLogs || [];
     this.energyLogs = energyLogs || [];
     this.goals = goals || [];
+    this.energyYear = this.settings.year || 2027;
     this._rebuildIndexes();
     this.applyTheme();
   }
 
   applyTheme() {
-    document.documentElement.dataset.tint = this.settings.tint || 'blush';
+    const root = document.documentElement;
+    const themeId = this.settings.theme || 'blush';
+    const mode = this.settings.mode || 'light';
+    root.dataset.theme = themeId;
+    root.dataset.mode = mode;
+
+    const themeDef = THEMES.find(t => t.id === themeId) || THEMES[0];
+    const wpFile = this.settings.wallpaper === 'none'
+      ? ''
+      : this.settings.wallpaper
+        ? `${this.settings.wallpaper}.jpg`
+        : themeDef.wallpaper;
+
+    const op = Math.max(0, Math.min(100, Number(this.settings.wallpaperOpacity ?? 96))) / 100;
+    const wpLayer = document.getElementById('wallpaper-layer');
+    if (!wpFile || themeId === 'minimal') {
+      root.style.setProperty('--wallpaper-opacity', '0');
+      if (wpLayer) wpLayer.style.backgroundImage = 'none';
+    } else {
+      root.style.setProperty('--wallpaper-opacity', String(op));
+      if (wpLayer) wpLayer.style.backgroundImage = `url('./wallpapers/${wpFile}')`;
+    }
+
+    renderThemeDoodleLayer(themeId);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', mode === 'dark' ? '#191625' : '#f7e6ee');
+    }
+  }
+
+  async toggleMode() {
+    const nextMode = this.settings.mode === 'dark' ? 'light' : 'dark';
+    const patch = { mode: nextMode };
+    // Smoothly pair dark mode with Midnight Kitty if coming from a bright light wallpaper
+    if (nextMode === 'dark' && this.settings.theme === 'blush' && this.settings.wallpaper === 'blush-clouds') {
+      patch.theme = 'midnight';
+      patch.wallpaper = 'midnight-kitty';
+    } else if (nextMode === 'light' && this.settings.theme === 'midnight') {
+      patch.theme = 'blush';
+      patch.wallpaper = 'blush-clouds';
+    }
+    await this.updateSettings(patch);
+  }
+
+  async selectTheme(themeId) {
+    const found = THEMES.find(t => t.id === themeId);
+    if (!found) return;
+    await this.updateSettings({
+      theme: found.id,
+      wallpaper: found.wallpaper ? found.wallpaper.replace(/\.jpg$/, '') : 'none',
+      mode: found.id === 'midnight' ? 'dark' : this.settings.mode === 'dark' && found.id === 'minimal' ? 'dark' : found.recommendedMode,
+    });
   }
 
   // -------- Navigation --------
@@ -169,7 +234,7 @@ class Store {
     const task = {
       id: uid('tsk'),
       title: (data.title || 'New task').trim(),
-      date: data.date || this.selectedDate || todayISO(),
+      date: data.date || this.selectedDate || defaultStartISO(),
       slot: data.slot || 'morning',
       timeLabel: (data.timeLabel || '').trim(),
       category: (data.category || 'LIFE').trim().toUpperCase(),
@@ -226,7 +291,7 @@ class Store {
   }
 
   async moveAllOverdueToToday() {
-    const t = todayISO();
+    const t = defaultStartISO();
     const overdue = this.getOverdueTasks();
     for (const task of overdue) {
       const idx = this.tasks.findIndex(x => x.id === task.id);
@@ -361,32 +426,39 @@ class Store {
     this.emit('goals');
   }
 
-  // -------- Reset / Restore --------
+  // -------- Reset / Optional Preview --------
   async resetToEmpty() {
-    await db.clearAll();
-    await db.setKV('seeded', true);
-    await db.setKV('vision', {
-      label: 'PROJECT 2027 · VISION',
-      subtitle: 'Click to write your promise',
-      prefix: 'My energy is precious, and ',
-      highlight: 'I choose where it goes.',
-      suffix: '',
-    });
-    await db.setKV('settings', this.settings);
-    await db.setKV('metrics', { savedAmount: 0, savedGoal: 10000, booksRead: 0, booksGoal: 12, projectsCount: 0, focusHours: 0 });
+    const keptTheme = {
+      theme: this.settings.theme,
+      mode: this.settings.mode,
+      wallpaper: this.settings.wallpaper,
+      wallpaperOpacity: this.settings.wallpaperOpacity,
+    };
+    await db.importAll(createBlankData());
     await this.reloadFromDB();
+    await this.updateSettings(keptTheme);
+    this.selectedDate = defaultStartISO();
+    this.energyYear = 2027;
+    this.calendarYear = 2027;
+    this.calendarMonth = 0;
     this.emit('reset');
   }
 
   async restoreDemoData() {
-    const seed = createSeedData();
-    await db.importAll(seed);
+    const keptTheme = {
+      theme: this.settings.theme,
+      mode: this.settings.mode,
+      wallpaper: this.settings.wallpaper,
+      wallpaperOpacity: this.settings.wallpaperOpacity,
+    };
+    await db.importAll(createDemoData());
     await this.reloadFromDB();
+    await this.updateSettings(keptTheme);
     this.emit('reset');
   }
 
   // =========================================================
-  // REAL COMPUTED ANALYTICS (Zero hardcoded display values!)
+  // LIVE ANALYTICS (100% computed from actual records)
   // =========================================================
 
   getTasksForDate(iso) {
@@ -394,13 +466,13 @@ class Store {
   }
 
   getOverdueTasks() {
-    const t = todayISO();
+    const ref = defaultStartISO();
     return this.tasks
-      .filter(task => !task.completed && !task.archived && task.date < t)
+      .filter(task => !task.completed && !task.archived && task.date < ref)
       .sort((a, b) => a.date.localeCompare(b.date));
   }
 
-  getTasksThisWeek(refISO = todayISO()) {
+  getTasksThisWeek(refISO = defaultStartISO()) {
     const dates = getWeekDates(refISO, this.settings.weekStartsOn);
     const inWeek = this.tasks.filter(t => dates.includes(t.date));
     const done = inWeek.filter(t => t.completed).length;
@@ -423,12 +495,12 @@ class Store {
     const categories = Object.entries(catMap)
       .map(([name, v]) => ({ name, done: v.done, total: v.total, pct: v.total ? Math.round((v.done / v.total) * 100) : 0 }))
       .sort((a, b) => b.total - a.total)
-      .slice(0, 4);
+      .slice(0, 3);
 
     return { done, total, pct: total ? Math.round((done / total) * 100) : 0, byDay, categories };
   }
 
-  getHabitsThisWeek(refISO = todayISO()) {
+  getHabitsThisWeek(refISO = defaultStartISO()) {
     const dates = getWeekDates(refISO, this.settings.weekStartsOn);
     const totalHabits = Math.max(1, this.habits.length);
     const byDay = dates.map(iso => {
@@ -439,8 +511,9 @@ class Store {
       const dow = WEEKDAYS_SHORT[fromISO(iso).getDay()];
       return { iso, label: dow.slice(0, 1), fullLabel: dow, pct: this.habits.length ? Math.round((score / totalHabits) * 100) : 0 };
     });
-    const activeDays = byDay.filter(d => d.iso <= todayISO());
-    const avg = activeDays.length ? Math.round(activeDays.reduce((s, d) => s + d.pct, 0) / activeDays.length) : 0;
+    const avg = this.habits.length
+      ? Math.round(byDay.reduce((s, d) => s + d.pct, 0) / byDay.length)
+      : 0;
     return { avg, byDay };
   }
 
@@ -448,7 +521,7 @@ class Store {
     const habit = this.habits.find(h => h.id === habitId);
     if (!habit) return 0;
     let streak = 0;
-    let cursor = todayISO();
+    let cursor = this.selectedDate || defaultStartISO();
     if (!this.isHabitDone(habit, cursor)) cursor = addDays(cursor, -1);
     for (let i = 0; i < 400; i++) {
       if (this.isHabitDone(habit, cursor)) {
@@ -468,9 +541,9 @@ class Store {
     return Math.round((sum / dates.length) * 100);
   }
 
-  getEnergyStats(refISO = todayISO()) {
+  getEnergyStats(refISO = defaultStartISO()) {
     const recent = [];
-    for (let i = 9; i >= 0; i--) {
+    for (let i = 6; i >= 0; i--) {
       const iso = addDays(refISO, -i);
       const entry = this.getEnergy(iso);
       const dow = WEEKDAYS_SHORT[fromISO(iso).getDay()];
@@ -513,12 +586,10 @@ class Store {
     };
   }
 
-  // Real computed 5-area Life Balance Wheel scores (0..100%)
   getLifeBalance() {
-    const t = todayISO();
-    const last30 = Array.from({ length: 30 }, (_, i) => addDays(t, -i));
+    const ref = this.selectedDate || defaultStartISO();
+    const last30 = Array.from({ length: 30 }, (_, i) => addDays(ref, -i));
     const areas = LIFE_AREAS.map(area => {
-      // Combine: habit completion (45%), task completion (30%), goal progress (25%)
       const areaHabits = this.habits.filter(h => h.area === area.id);
       let habitPct = null;
       if (areaHabits.length) {
@@ -527,7 +598,7 @@ class Store {
         habitPct = hSum / areaHabits.length;
       }
 
-      const areaTasks = this.tasks.filter(tk => tk.area === area.id && tk.date <= t);
+      const areaTasks = this.tasks.filter(tk => tk.area === area.id);
       const taskPct = areaTasks.length ? (areaTasks.filter(tk => tk.completed).length / areaTasks.length) * 100 : null;
 
       const areaGoals = this.goals.filter(g => g.area === area.id);
@@ -537,7 +608,7 @@ class Store {
 
       const parts = [];
       if (habitPct !== null) parts.push([habitPct, 0.45]);
-      if (taskPct !== null) parts.push([taskPct, 0.30]);
+      if (taskPct !== null) parts.push([taskPct, 0.3]);
       if (goalPct !== null) parts.push([goalPct, 0.25]);
 
       const score = parts.length
@@ -583,13 +654,7 @@ class Store {
       const activeParts = [energyVal, tasksVal, habitsVal].filter(v => v > 0);
       const balanceVal = activeParts.length ? Math.round(activeParts.reduce((a, b) => a + b, 0) / activeParts.length) : 0;
 
-      series.push({
-        month: MONTHS_SHORT[m],
-        energy: energyVal,
-        habits: habitsVal,
-        tasks: tasksVal,
-        balance: balanceVal,
-      });
+      series.push({ month: MONTHS_SHORT[m], energy: energyVal, habits: habitsVal, tasks: tasksVal, balance: balanceVal });
     }
     return series;
   }
@@ -603,9 +668,11 @@ class Store {
       ...this.tasks.filter(t => t.completed).map(t => t.date),
     ]).size;
 
+    const targetYear = this.settings.year || 2027;
     const now = new Date();
-    const endOfYear = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
-    const weeksLeft = Math.max(0, Math.ceil((endOfYear - now) / (86400000 * 7)));
+    const ref = now.getFullYear() === targetYear ? now : new Date(targetYear, 0, 1);
+    const endOfYear = new Date(targetYear, 11, 31, 23, 59, 59);
+    const weeksLeft = Math.max(0, Math.min(52, Math.ceil((endOfYear - ref) / (86400000 * 7))));
 
     return {
       tasksDone,
