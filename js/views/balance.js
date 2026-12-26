@@ -4,7 +4,7 @@
 
 import { store } from '../state.js';
 import { icon } from '../icons.js';
-import { escapeHTML, MONTHS_LONG, getMonthGrid, todayISO } from '../dates.js';
+import { escapeHTML, MONTHS_LONG, getMonthGrid, defaultStartISO } from '../dates.js';
 import { renderLifeBalanceWheel } from '../charts.js';
 import { openGoalModal } from './modals.js';
 
@@ -14,7 +14,7 @@ export function renderBalanceView(container) {
   const year = store.calendarYear;
   const month = store.calendarMonth;
   const grid = getMonthGrid(year, month, store.settings.weekStartsOn);
-  const t = todayISO();
+  const t = defaultStartISO();
 
   const areaCards = balance.areas.map(a => `
     <div class="card card-hoverable" style="padding:14px 16px;">
@@ -55,6 +55,11 @@ export function renderBalanceView(container) {
           <p class="view-subtitle">Calculated dynamically from your 30-day habits (45%), tasks (30%), and annual goals (25%).</p>
         </div>
         <div class="view-actions">
+          <div class="segmented" aria-label="Switch year">
+            <button class="seg-btn" id="bal-prev-year" style="padding:5px 9px;" aria-label="Previous year">${icon('chevronLeft')}</button>
+            <span class="seg-btn active tabular" style="cursor:default;">${year}</span>
+            <button class="seg-btn" id="bal-next-year" style="padding:5px 9px;" aria-label="Next year">${icon('chevronRight')}</button>
+          </div>
           <button class="btn btn-primary btn-sm" id="add-goal-bal">${icon('plus')} New goal</button>
         </div>
       </div>
@@ -98,6 +103,16 @@ export function renderBalanceView(container) {
     </div>
   `;
 
+  container.querySelector('#bal-prev-year')?.addEventListener('click', () => {
+    store.calendarYear -= 1;
+    store.settings.year = store.calendarYear;
+    store.emit('calendar');
+  });
+  container.querySelector('#bal-next-year')?.addEventListener('click', () => {
+    store.calendarYear += 1;
+    store.settings.year = store.calendarYear;
+    store.emit('calendar');
+  });
   container.querySelector('#add-goal-bal')?.addEventListener('click', () => openGoalModal());
   container.querySelector('[data-nav-cal]')?.addEventListener('click', () => store.setRoute('calendar'));
   container.querySelectorAll('[data-jump-date]').forEach(btn => {
