@@ -2,18 +2,150 @@
    PROJECT 2027 — CARDS, CONTROLS, CHARTS, HABITS & POPUPS
    ========================================================= */
 
-/* -------- Glass Bento Cards -------- */
+/* -------- Glass Bento Cards (Theme-Aware Frosted) -------- */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px 18px;
+  padding: 20px 22px;
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
   position: relative;
   min-width: 0;
-  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+  transition: box-shadow var(--transition), border-color var(--transition), background var(--transition);
+}
+
+/* -------- Cartoon Wallpaper Theme Picker Grid -------- */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.theme-tile {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-soft);
+  text-align: left;
+  padding: 0;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.theme-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+.theme-tile.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+.theme-thumb {
+  height: 76px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.theme-swatch-dot {
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+.theme-tile-meta {
+  padding: 8px 10px;
+}
+.theme-tile-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.theme-tile-desc {
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-top: 1px;
+}
+@media (max-width: 560px) {
+  .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* -------- Quick Starter Habit Chips (Empty State) -------- */
+.starter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+.starter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.starter-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-softer);
+  transform: translateY(-1px);
+}
+.starter-chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* -------- Dark-mode & Theme-aware overrides for modals/cards -------- */
+.modal-card {
+  background: var(--modal-bg);
+  border: 1px solid var(--border);
+}
+.modal-foot {
+  background: var(--modal-foot-bg);
+}
+.task-row, .th-row, .cal-day, .btn-secondary, .slot-pill, .input, .select, .textarea, .check-circle, .water-pill, .segmented {
+  background: var(--surface-strong);
+}
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+.toast {
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+}
+.modal-backdrop {
+  background: var(--backdrop-overlay);
+}
+.vision-card {
+  background: var(--surface);
+}
+.balance-card {
+  background: var(--surface);
+}
+.th-row.counter-card {
+  background: var(--surface-strong);
+  border-color: var(--accent-ring);
+}
+.task-row.done {
+  background: var(--surface-soft);
+}
+.btn-primary, .seg-btn.active, .check-circle.checked, .water-pill.filled, .pill-badge.solid {
+  background: var(--accent);
+  color: var(--ink-on-accent);
 }
 .card-hoverable:hover {
   box-shadow: var(--shadow-card-hover);
@@ -584,12 +716,20 @@
   box-shadow: 0 3px 10px -4px rgba(176, 86, 130, 0.14);
 }
 .seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 5px 14px;
   border-radius: var(--radius-pill);
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-muted);
   transition: all var(--transition);
+  white-space: nowrap;
+}
+.seg-btn svg {
+  width: 13px;
+  height: 13px;
 }
 .seg-btn:hover {
   color: var(--ink);
@@ -1171,12 +1311,12 @@
   max-height: min(88vh, 760px);
   display: flex;
   flex-direction: column;
-  background: #fffcfd;
-  border: 1px solid rgba(226, 182, 204, 0.58);
+  background: var(--modal-bg);
+  border: 1px solid var(--border);
   border-radius: 22px;
   box-shadow: var(--shadow-modal);
   overflow: hidden;
-  animation: modalPop 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalPop 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .modal-card.wide {
   max-width: 680px;
@@ -1492,4 +1632,100 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* =========================================================
+   THEME & DARK-MODE CASCADE OVERRIDES
+   (Declared last so every control adapts cleanly)
+   ========================================================= */
+.modal-card {
+  background: var(--modal-bg);
+  border: 1px solid var(--border);
+}
+.modal-foot {
+  background: var(--modal-foot-bg);
+}
+.modal-backdrop {
+  background: var(--backdrop-overlay);
+}
+.vision-card,
+.balance-card {
+  background: var(--surface);
+}
+.task-row,
+.th-row,
+.cal-day,
+.btn-secondary,
+.slot-pill,
+.input,
+.select,
+.textarea,
+.check-circle,
+.water-pill,
+.segmented {
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+.th-row.counter-card {
+  background: var(--surface-strong);
+  border-color: var(--accent-ring);
+}
+.task-row.done {
+  background: var(--surface-soft);
+}
+.btn-primary,
+.seg-btn.active,
+.check-circle.checked,
+.water-pill.filled,
+.pill-badge.solid {
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  box-shadow: var(--shadow-pill);
+}
+.btn-soft {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+.toast {
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+}
+.habit-seg-cell.on,
+.thin-fill {
+  background: var(--accent);
+}
+.chart-tooltip {
+  background: var(--modal-bg);
+  color: var(--ink);
+  border-color: var(--border);
+}
+.slot-pill.ghost:hover {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+.slot-pill.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-mid);
+  color: var(--accent-deep);
+}
+.water-pill {
+  color: var(--ink-subtle);
+  border-color: var(--border);
+}
+.check-circle {
+  color: transparent;
+  border-color: var(--border-strong);
+}
+.check-circle.checked {
+  color: var(--ink-on-accent);
+  border-color: transparent;
+}
+.energy-pick-btn {
+  border-color: var(--border);
 }
