@@ -1,7 +1,7 @@
 {
-  "name": "Project 2027 — Personal Life Planner",
-  "short_name": "Project 2027",
-  "description": "Offline-first personal productivity dashboard, life balance wheel, energy map, daily planner, and habit tracker.",
+  "name": "luma",
+  "short_name": "luma",
+  "description": "Minimal offline-first 2027 planner with themes, cartoon wallpapers, life balance, energy map, and habit tracker.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
