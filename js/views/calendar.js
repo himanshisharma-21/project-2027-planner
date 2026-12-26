@@ -4,14 +4,14 @@
 
 import { store } from '../state.js';
 import { icon } from '../icons.js';
-import { MONTHS_LONG, getMonthGrid, todayISO, escapeHTML } from '../dates.js';
+import { MONTHS_LONG, getMonthGrid, defaultStartISO, escapeHTML } from '../dates.js';
 import { openTaskModal } from './modals.js';
 
 export function renderCalendarView(container) {
   const year = store.calendarYear;
   const month = store.calendarMonth;
   const grid = getMonthGrid(year, month, store.settings.weekStartsOn);
-  const t = todayISO();
+  const t = defaultStartISO();
   const weekdays = store.settings.weekStartsOn === 1
     ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
     : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -24,7 +24,12 @@ export function renderCalendarView(container) {
           <p class="view-subtitle">Select any day to plan tasks, check habits, or review past progress.</p>
         </div>
         <div class="view-actions">
-          <div class="segmented">
+          <div class="segmented" aria-label="Switch year">
+            <button class="seg-btn" id="cal-prev-year" style="padding:5px 9px;" aria-label="Previous year">${icon('chevronLeft')}</button>
+            <span class="seg-btn active tabular" style="cursor:default;">${year}</span>
+            <button class="seg-btn" id="cal-next-year" style="padding:5px 9px;" aria-label="Next year">${icon('chevronRight')}</button>
+          </div>
+          <div class="segmented" aria-label="Switch month">
             <button class="seg-btn" id="cal-prev" style="padding:5px 10px;" aria-label="Previous month">${icon('chevronLeft')}</button>
             <button class="seg-btn active" id="cal-today">Today</button>
             <button class="seg-btn" id="cal-next" style="padding:5px 10px;" aria-label="Next month">${icon('chevronRight')}</button>
@@ -60,6 +65,14 @@ export function renderCalendarView(container) {
     </div>
   `;
 
+  container.querySelector('#cal-prev-year')?.addEventListener('click', () => {
+    store.calendarYear -= 1;
+    store.emit('calendar');
+  });
+  container.querySelector('#cal-next-year')?.addEventListener('click', () => {
+    store.calendarYear += 1;
+    store.emit('calendar');
+  });
   container.querySelector('#cal-prev')?.addEventListener('click', () => {
     if (store.calendarMonth === 0) { store.calendarMonth = 11; store.calendarYear -= 1; }
     else store.calendarMonth -= 1;
